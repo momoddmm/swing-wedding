@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>語文百寶箱：趣味生字魔法學院</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入繁體中文圓體與標準字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+    <!-- 引入慶祝彩帶特效 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+                        kai: ['"BiauKai"', '"DFKai-SB"', '"Noto Serif TC"', 'serif']
+                    },
+                    colors: {
+                        creamBg: '#FDF9F2',
+                        cardWhite: '#FFFFFF',
+                        earthBorder: '#D9C5A0',
+                        earthDark: '#6B533B',
+                        warmOrange: '#E86F3A',
+                        orangeSoft: '#FDF0E8',
+                        forestGreen: '#3D8B68',
+                        greenSoft: '#EBF5F0',
+                        skyBlue: '#3B82B8',
+                        blueSoft: '#EBF3FA',
+                        sunYellow: '#F2B738',
+                        yellowSoft: '#FEF7E6',
+                        inkDark: '#2C3A47'
+                    },
+                    animation: {
+                        'pop': 'popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'float': 'floatSlow 3.5s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { transform: 'scale(0.92)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDF9F2;
+            color: #2C3A47;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* 乾淨清爽的手繪雙線繪本卡片框（無任何遮罩干擾點擊） */
+        .storybook-card {
+            background-color: #FFFFFF;
+            border: 2.5px solid #D9C5A0;
+            border-radius: 24px;
+            box-shadow: 0 5px 0 #E8DCC4;
+            position: relative;
+        }
+        .storybook-card-inner {
+            border: 1.5px dashed #E6D7BC;
+            border-radius: 18px;
+        }
+
+        /* 立體手感按鈕 */
+        .wood-btn {
+            border: 2px solid #6B533B;
+            border-radius: 16px;
+            box-shadow: 0 4px 0 #6B533B;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+            cursor: pointer;
+        }
+        .wood-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 0 #6B533B;
+        }
+        .wood-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #6B533B;
+        }
+        .wood-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.4;
+        }
+
+        /* 台灣國小標準直式注音排版（輕聲正上方、二三四聲右上角） */
+        .zhuyin-wrap {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.05;
+            font-weight: 900;
+            position: relative;
+        }
+        .zhuyin-neutral {
+            font-size: 0.7em;
+            line-height: 0.6;
+            margin-bottom: 2px;
+            color: #E86F3A;
+        }
+        .zhuyin-body {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .zhuyin-tone {
+            position: absolute;
+            right: -0.68em;
+            top: -0.05em;
+            font-size: 0.85em;
+            color: #E86F3A;
+        }
+
+        /* 標準紅色虛線田字格 */
+        .tian-ge {
+            background-color: #FFFDF9;
+            border: 3px solid #E86F3A;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: inset 0 0 14px rgba(232, 111, 58, 0.08);
+        }
+        .tian-ge::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 8px;
+            right: 8px;
+            border-top: 2px dashed #F3B396;
+            pointer-events: none;
+        }
+        .tian-ge::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 8px;
+            bottom: 8px;
+            border-left: 2px dashed #F3B396;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== 頂部繪本導覽列 ==================== -->
+    <header class="bg-cardWhite border-b-2 border-earthBorder sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- 左側：繪本徽章與標題 -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 shrink-0">
+                    <!-- 原創多層次繪本百寶箱徽章 SVG -->
+                    <svg viewBox="0 0 64 64" class="w-12 h-12">
+                        <defs>
+                            <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FCE08B"/>
+                                <stop offset="100%" stop-color="#F2B738"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="29" fill="url(#badgeGrad)" stroke="#6B533B" stroke-width="2.5"/>
+                        <path d="M15,24 Q24,20 32,25 Q40,20 49,24 L49,44 Q40,40 32,45 Q24,40 15,44 Z" fill="#FFFFFF" stroke="#6B533B" stroke-width="2" stroke-linejoin="round"/>
+                        <line x1="32" y1="25" x2="32" y2="45" stroke="#6B533B" stroke-width="2"/>
+                        <path d="M20,30 L28,30 M20,35 L28,35 M36,30 L44,30 M36,35 L44,35" stroke="#3D8B68" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M32,10 L34,15 L39,17 L34,19 L32,24 L30,19 L25,17 L30,15 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="1.2"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="inline-block text-xs font-black bg-blueSoft text-skyBlue border border-skyBlue/40 px-2.5 py-0.5 rounded-full">
+                        語文百寶箱・第 122 頁
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-black text-inkDark tracking-wide mt-0.5">
+                        趣味生字魔法學院
+                    </h1>
+                </div>
+            </div>
+
+            <!-- 右側：星星收集計數器 + 三大分頁切換 -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <!-- 星星積分牌 -->
+                <div class="bg-yellowSoft border-2 border-earthDark px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5 font-black text-earthDark shadow-sm">
+                    <svg viewBox="0 0 32 32" class="w-6 h-6">
+                        <path d="M16,3 L19.8,11.2 L28.8,12.3 L22.1,18.5 L23.9,27.4 L16,23 L8.1,27.4 L9.9,18.5 L3.2,12.3 L12.2,11.2 Z" fill="#F2B738" stroke="#6B533B" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="13" cy="13.5" r="1.6" fill="#FFFFFF"/>
+                    </svg>
+                    <span id="starCount" class="text-lg text-warmOrange">0</span>
+                    <span class="text-xs">顆星</span>
+                </div>
+
+                <!-- 分頁按鈕群 -->
+                <nav class="flex bg-creamBg p-1 rounded-2xl border-2 border-earthBorder gap-1">
+                    <button type="button" id="tab-learn" class="px-3 sm:px-4 py-1.5 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center gap-1.5 bg-forestGreen text-white shadow-sm cursor-pointer">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                        <span>1. 繪本魔法字卡</span>
+                    </button>
+                    <button type="button" id="tab-builder" class="px-3 sm:px-4 py-1.5 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center gap-1.5 text-earthDark hover:bg-yellowSoft cursor-pointer">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M13 7h4a2 2 0 0 1 2 2v2"/><path d="M11 17H7a2 2 0 0 1-2-2v-2"/>
+                        </svg>
+                        <span>2. 拆字拼拼樂</span>
+                    </button>
+                    <button type="button" id="tab-quiz" class="px-3 sm:px-4 py-1.5 rounded-xl font-black text-xs sm:text-sm transition-all flex items-center gap-1.5 text-earthDark hover:bg-orangeSoft cursor-pointer">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3l2 2"/>
+                        </svg>
+                        <span>3. 小偵探口訣挑戰</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 主要內容舞台 ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- ==================== 模式一：繪本魔法字卡 ==================== -->
+        <section id="section-learn" class="space-y-6 animate-pop">
+            
+            <!-- 15 個生字縮圖網格總覽 -->
+            <div class="storybook-card p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-forestGreen inline-block"></span>
+                        <h2 class="text-base sm:text-lg font-black text-inkDark">課本第 122 頁生字總覽（點擊任意卡片切換大字卡）</h2>
+                    </div>
+                    <button type="button" id="btnOpenDetective" class="wood-btn bg-orangeSoft hover:bg-warmOrange hover:text-white text-warmOrange px-3.5 py-1.5 text-xs sm:text-sm font-black flex items-center gap-1.5">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                            <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>
+                        </svg>
+                        <span>生字小偵探・易錯秘笈</span>
+                    </button>
+                </div>
+
+                <!-- 15 張縮圖網格容器 -->
+                <div id="charGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </div>
+
+            <!-- 大型學習展示台 -->
+            <div id="learningStage" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- 左欄：繪本插畫 + 田字格大字 + 部首筆畫 + 發音按鈕 (佔 5 欄) -->
+                <div class="lg:col-span-5 storybook-card p-5 sm:p-6 flex flex-col justify-between">
+                    <!-- 頂部部首與筆畫分數徽章 -->
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="bg-greenSoft text-forestGreen border-2 border-forestGreen/40 px-3.5 py-1 rounded-2xl font-black text-sm sm:text-base">
+                            部首：<span id="stageRadical" class="text-lg">艸</span> 部
+                        </span>
+                        <span class="bg-yellowSoft text-earthDark border-2 border-sunYellow px-3.5 py-1 rounded-2xl font-black text-sm sm:text-base">
+                            筆畫：<span id="stageStrokes" class="text-lg text-warmOrange">14 / 18</span> 畫
+                        </span>
+                    </div>
+
+                    <!-- 大型手繪繪本 SVG 插畫框 -->
+                    <div class="rounded-2xl border-2 border-earthBorder overflow-hidden bg-creamBg aspect-[4/3] shadow-inner relative">
+                        <div id="stageSvgBox" class="w-full h-full">
+                            <!-- 動態注入專屬多層次手繪 SVG -->
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-cardWhite/95 border border-earthBorder text-earthDark text-xs font-black px-2.5 py-0.5 rounded-full">
+                            圖像聯想插畫
+                        </span>
+                    </div>
+
+                    <!-- 田字格大字 + 直式注音 + 朗讀按鈕 -->
+                    <div class="flex items-center justify-center gap-5 my-4">
+                        <div class="tian-ge w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center">
+                            <span id="stageChar" class="font-kai text-7xl sm:text-8xl font-black text-inkDark relative z-10">藏</span>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-2.5">
+                            <div id="stageZhuyin" class="bg-creamBg border-2 border-earthBorder rounded-2xl px-4 py-2.5 text-2xl sm:text-3xl text-inkDark min-w-[66px] flex justify-center">
+                                <!-- 直式注音 -->
+                            </div>
+                            <button type="button" id="btnSpeakWord" class="wood-btn bg-warmOrange hover:bg-orange-600 text-white px-4 py-2 flex items-center gap-1.5 font-black text-sm">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/>
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                                </svg>
+                                <span>聽讀音</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 上一個 / 下一個 切換按鈕 -->
+                    <div class="flex gap-3">
+                        <button type="button" id="btnPrevChar" class="wood-btn flex-1 bg-creamBg hover:bg-yellowSoft text-earthDark font-black py-2.5 text-sm sm:text-base flex items-center justify-center gap-1.5">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                            <span>上一個</span>
+                        </button>
+                        <button type="button" id="btnNextChar" class="wood-btn flex-1 bg-sunYellow hover:bg-amber-400 text-inkDark font-black py-2.5 text-sm sm:text-base flex items-center justify-center gap-1.5">
+                            <span>下一個</span>
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右欄：聯想故事 + 記憶口訣 + 造詞 + 生字小偵探提醒 (佔 7 欄) -->
+                <div class="lg:col-span-7 flex flex-col gap-5">
+                    
+                    <!-- 聯想故事卡片 -->
+                    <div class="storybook-card p-5 sm:p-6 bg-greenSoft/55">
+                        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                            <span class="bg-forestGreen text-white text-xs sm:text-sm font-black px-3.5 py-1 rounded-full">
+                                繪本聯想故事
+                            </span>
+                            <span id="stageStructure" class="text-xs sm:text-sm font-black text-forestGreen bg-cardWhite px-3 py-1 rounded-full border border-forestGreen/30">
+                                部件組合：艹 + 臣 + 戈
+                            </span>
+                        </div>
+                        <h3 id="stageStoryTitle" class="text-xl sm:text-2xl font-black text-inkDark mb-2">
+                            草叢裡躲著一位小大臣！
+                        </h3>
+                        <p id="stageStoryDesc" class="text-earthDark text-base sm:text-lg leading-relaxed font-bold">
+                            故事內容
+                        </p>
+                    </div>
+
+                    <!-- 朗朗上口記憶口訣卡片 -->
+                    <div class="storybook-card p-5 sm:p-6 bg-yellowSoft/75">
+                        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                            <span class="bg-sunYellow text-inkDark text-xs sm:text-sm font-black px-3.5 py-1 rounded-full border border-earthDark/30">
+                                朗朗上口記憶口訣
+                            </span>
+                            <button type="button" id="btnSpeakChant" class="wood-btn bg-cardWhite hover:bg-yellowSoft text-earthDark px-3 py-1 text-xs font-black flex items-center gap-1.5">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-warmOrange" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>朗讀口訣</span>
+                            </button>
+                        </div>
+                        <p id="stageChant" class="text-2xl sm:text-3xl font-black text-inkDark leading-snug py-2">
+                            「草」叢下面有「臣」子，拿著「戈」矛躲起來！
+                        </p>
+                        <!-- 拆字積木公式 -->
+                        <div id="stageFormula" class="mt-3 pt-3 border-t-2 border-dashed border-earthBorder flex items-center gap-2 flex-wrap">
+                            <!-- 動態部件公式 -->
+                        </div>
+                    </div>
+
+                    <!-- 常用造詞 + 生字小偵探易錯提醒 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-5 storybook-card p-4 flex flex-col justify-center">
+                            <span class="text-xs font-black text-skyBlue mb-2 block">點擊語詞聽發音：</span>
+                            <div id="stageWords" class="flex flex-wrap gap-2">
+                                <!-- 動態語詞按鈕 -->
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-7 storybook-card p-4 bg-orangeSoft/75 flex items-start gap-3">
+                            <!-- 手繪偵探放大鏡徽章 SVG -->
+                            <div class="w-11 h-11 shrink-0 mt-0.5">
+                                <svg viewBox="0 0 48 48" class="w-11 h-11">
+                                    <circle cx="24" cy="24" r="22" fill="#E86F3A" stroke="#6B533B" stroke-width="2"/>
+                                    <circle cx="21" cy="21" r="9" fill="#FFFFFF" stroke="#6B533B" stroke-width="2.5"/>
+                                    <path d="M18,18 Q21,15 24,18" fill="none" stroke="#3D8B68" stroke-width="2" stroke-linecap="round"/>
+                                    <line x1="28" y1="28" x2="36" y2="36" stroke="#F2B738" stroke-width="5" stroke-linecap="round"/>
+                                    <line x1="28" y1="28" x2="36" y2="36" stroke="#6B533B" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-warmOrange text-sm sm:text-base">生字小偵探・易錯提醒</h4>
+                                <p id="stageTip" class="text-earthDark text-xs sm:text-sm font-bold leading-relaxed mt-1">
+                                    提醒內容
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 模式二：拆字拼拼樂 ==================== -->
+        <section id="section-builder" class="hidden animate-pop">
+            <div class="storybook-card p-6 sm:p-8 max-w-4xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-dashed border-earthBorder pb-4 mb-6">
+                    <div>
+                        <span class="bg-forestGreen text-white text-xs font-black px-3 py-1 rounded-full">互動造字工坊</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-inkDark mt-1">拆字拼拼樂</h2>
+                        <p class="text-earthDark text-sm sm:text-base font-bold">觀察繪本插畫與口訣，依序點選正確的「部件積木」組合成目標生字！</p>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <span class="bg-creamBg border-2 border-earthBorder px-3.5 py-1.5 rounded-2xl font-black text-inkDark text-sm sm:text-base">
+                            進度：<span id="builderProgress" class="text-forestGreen text-lg">1</span> / 10
+                        </span>
+                        <button type="button" id="btnBuilderReset" class="wood-btn bg-creamBg hover:bg-yellowSoft text-earthDark px-3.5 py-1.5 font-black text-sm">
+                            清除重拼
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 題目展示區：插畫 + 口訣 + 拼字槽 -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-greenSoft/50 border-2 border-earthBorder rounded-3xl p-5 mb-6">
+                    <div class="md:col-span-5">
+                        <div id="builderSvgBox" class="w-full aspect-[4/3] rounded-2xl border-2 border-earthBorder overflow-hidden bg-cardWhite shadow-sm">
+                            <!-- 目標生字插畫 -->
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-7 space-y-3 text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 bg-cardWhite border border-earthBorder px-3.5 py-1 rounded-full">
+                            <span class="text-xs font-black text-earthDark">注音提示：</span>
+                            <span id="builderZhuyinText" class="text-lg font-black text-warmOrange">ㄘㄤˊ</span>
+                            <span class="text-earthBorder">|</span>
+                            <span id="builderRadicalText" class="text-sm font-black text-forestGreen">艸部 (18畫)</span>
+                        </div>
+                        <h3 id="builderChantText" class="text-xl sm:text-2xl font-black text-inkDark leading-snug">
+                            記憶口訣線索
+                        </h3>
+
+                        <!-- 拼字槽與合成結果框 -->
+                        <div class="flex items-center justify-center md:justify-start gap-2 sm:gap-3 flex-wrap pt-2">
+                            <div id="builderSlots" class="flex items-center gap-2 flex-wrap">
+                                <!-- 動態拼字槽 -->
+                            </div>
+                            <span class="text-2xl font-black text-earthDark">=</span>
+                            <div id="builderResultSlot" class="w-20 h-20 rounded-2xl border-3 border-dashed border-forestGreen bg-cardWhite flex items-center justify-center font-kai text-5xl font-black text-earthBorder transition-all">
+                                ？
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 部件積木選項按鈕區 -->
+                <div class="text-center">
+                    <p class="text-sm font-black text-earthDark mb-3">請點擊下方的部件積木放入拼字槽：</p>
+                    <div id="builderPool" class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                        <!-- 動態積木按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 拼字回饋訊息與下一題按鈕 -->
+                <div id="builderFeedback" class="mt-6 text-center hidden"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 模式三：小偵探口訣挑戰 ==================== -->
+        <section id="section-quiz" class="hidden animate-pop">
+            <div class="storybook-card p-6 sm:p-8 max-w-4xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-dashed border-earthBorder pb-4 mb-6">
+                    <div>
+                        <span class="bg-warmOrange text-white text-xs font-black px-3 py-1 rounded-full">8 題精選測驗</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-inkDark mt-1">小偵探口訣挑戰</h2>
+                        <p class="text-earthDark text-sm sm:text-base font-bold">根據口訣與插畫猜生字，並破解「敬不是艹部」、「酒裡面有一橫」等陷阱！</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div id="quizComboBadge" class="hidden bg-yellowSoft border-2 border-earthDark text-warmOrange px-3 py-1 rounded-2xl font-black text-sm">
+                            連勝 <span id="quizComboCount">2</span> 題！
+                        </div>
+                        <span class="bg-creamBg border-2 border-earthBorder px-4 py-1.5 rounded-2xl font-black text-inkDark">
+                            第 <span id="quizStep" class="text-warmOrange text-xl">1</span> / 8 題
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 測驗作答區 -->
+                <div id="quizPlayArea">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-orangeSoft/55 border-2 border-earthBorder rounded-3xl p-5 mb-6">
+                        <div class="md:col-span-4">
+                            <div id="quizSvgBox" class="w-full aspect-[4/3] rounded-2xl border-2 border-earthBorder overflow-hidden bg-cardWhite shadow-sm">
+                                <!-- 題目配圖 -->
+                            </div>
+                        </div>
+                        <div class="md:col-span-8">
+                            <span id="quizTag" class="inline-block bg-warmOrange text-white text-xs font-black px-3 py-1 rounded-full mb-2">
+                                口訣猜字題
+                            </span>
+                            <h3 id="quizQuestion" class="text-xl sm:text-2xl font-black text-inkDark leading-relaxed">
+                                題目載入中...
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- 4 個選項按鈕 -->
+                    <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- 動態選項 -->
+                    </div>
+
+                    <!-- 詳解與下一題 -->
+                    <div id="quizFeedbackBox" class="hidden mt-6 p-5 rounded-2xl border-2 border-earthDark">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <h4 id="quizFeedbackTitle" class="text-xl font-black mb-1">答對了！</h4>
+                                <p id="quizFeedbackDesc" class="text-sm sm:text-base font-bold text-earthDark">詳解內容</p>
+                            </div>
+                            <button type="button" id="btnNextQuiz" class="wood-btn bg-forestGreen text-white font-black px-6 py-2.5 shrink-0">
+                                下一題 →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 結算皇冠獎盃畫面 -->
+                <div id="quizResultArea" class="hidden text-center py-6">
+                    <div class="w-36 h-36 mx-auto mb-4 animate-float">
+                        <!-- 原創皇冠獎盃 SVG -->
+                        <svg viewBox="0 0 140 140" class="w-full h-full">
+                            <circle cx="70" cy="70" r="62" fill="#FEF7E6" stroke="#F2B738" stroke-width="2" stroke-dasharray="6 4"/>
+                            <path d="M25,95 Q45,85 55,105 L35,120 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="2.5"/>
+                            <path d="M115,95 Q95,85 85,105 L105,120 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="2.5"/>
+                            <rect x="46" y="106" width="48" height="14" rx="5" fill="#8C5830" stroke="#6B533B" stroke-width="2.5"/>
+                            <path d="M62,82 L78,82 L82,106 L58,106 Z" fill="#F2B738" stroke="#6B533B" stroke-width="2.5"/>
+                            <path d="M44,44 C26,44 26,72 48,72" fill="none" stroke="#F2B738" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M96,44 C114,44 114,72 92,72" fill="none" stroke="#F2B738" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M42,36 L98,36 L92,74 Q70,92 48,74 Z" fill="#F2B738" stroke="#6B533B" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M70,46 L74,55 L84,56 L76.5,62.5 L78.5,72 L70,67 L61.5,72 L63.5,62.5 L56,56 L66,55 Z" fill="#FFFFFF" stroke="#6B533B" stroke-width="2"/>
+                            <path d="M54,28 L58,16 L70,24 L82,16 L86,28 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-black text-inkDark mb-2">挑戰完成！你是最棒的生字小偵探！</h3>
+                    <p class="text-lg text-earthDark font-bold mb-6">
+                        本次挑戰共答對 <span id="quizFinalScore" class="text-3xl text-warmOrange font-black">8</span> / 8 題！
+                    </p>
+                    <button type="button" id="btnRestartQuiz" class="wood-btn bg-forestGreen hover:bg-emerald-700 text-white text-lg font-black px-8 py-3.5">
+                        再挑戰一次
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 生字小偵探秘笈彈窗 ==================== -->
+    <div id="detectiveModal" class="fixed inset-0 bg-inkDark/55 z-50 hidden flex items-center justify-center p-4">
+        <div class="storybook-card max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 animate-pop">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-earthBorder pb-4 mb-5">
+                <div class="flex items-center gap-3">
+                    <svg viewBox="0 0 48 48" class="w-12 h-12 shrink-0">
+                        <circle cx="24" cy="24" r="22" fill="#E86F3A" stroke="#6B533B" stroke-width="2"/>
+                        <circle cx="21" cy="21" r="9" fill="#FFFFFF" stroke="#6B533B" stroke-width="2.5"/>
+                        <line x1="28" y1="28" x2="36" y2="36" stroke="#F2B738" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <h3 class="text-2xl font-black text-inkDark">生字小偵探・易錯字秘笈</h3>
+                        <p class="text-xs sm:text-sm text-earthDark font-bold">對照課本第 122 頁「這不是艹」與部首筆畫重點！</p>
+                    </div>
+                </div>
+                <button type="button" id="btnCloseDetective" class="wood-btn w-10 h-10 bg-creamBg flex items-center justify-center text-earthDark font-black">
+                    ✕
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-orangeSoft border-2 border-warmOrange/40 rounded-2xl p-4">
+                    <span class="bg-warmOrange text-white text-xs font-black px-2.5 py-0.5 rounded-full">課本小偵探專欄：這不是艹</span>
+                    <h4 class="text-lg font-black text-inkDark mt-1">「敬」的左上方不是艸部，是「苟」字頭（攴部，13 畫）！</h4>
+                    <p class="text-sm text-earthDark mt-1 leading-relaxed font-bold">
+                        課本右下角特別提醒：「敬」左邊看起來像草字頭，其實它和下面的「句」合起來是「苟」，整個字的部首是右邊的反文旁<strong>「攴（ㄆㄨ，寫成攵）」部</strong>，總共 <strong>13 畫</strong>（9 / 13）！
+                    </p>
+                </div>
+
+                <div class="bg-yellowSoft border-2 border-sunYellow rounded-2xl p-4">
+                    <span class="bg-sunYellow text-inkDark text-xs font-black px-2.5 py-0.5 rounded-full">重點 2：多一橫差很多</span>
+                    <h4 class="text-lg font-black text-inkDark mt-1">「酒」是「酉」部（10 畫），酒罈裡面有一橫！</h4>
+                    <p class="text-sm text-earthDark mt-1 leading-relaxed font-bold">
+                        「酒」的部首是右邊的<strong>「酉」部</strong>（不是水部），而且「酉」裡面有一橫代表裝著美酒，千萬別寫成東西南北的「西」。
+                    </p>
+                </div>
+
+                <div class="bg-greenSoft border-2 border-forestGreen/40 rounded-2xl p-4">
+                    <span class="bg-forestGreen text-white text-xs font-black px-2.5 py-0.5 rounded-full">重點 3：本課筆畫王</span>
+                    <h4 class="text-lg font-black text-inkDark mt-1">「響」（21 畫，音部）與「藏」（18 畫，艸部）</h4>
+                    <p class="text-sm text-earthDark mt-1 leading-relaxed font-bold">
+                        • <strong>響</strong>：上面「鄉」、下面「音」，部首是底下的<strong>「音」部</strong>（12 / 21 畫）。<br>
+                        • <strong>藏</strong>：上面寫成「艹」，底下藏著「臣」和「戈」，部首是<strong>「艸」部</strong>（14 / 18 畫）。
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 text-center">
+                <button type="button" id="btnConfirmDetective" class="wood-btn bg-forestGreen text-white font-black px-8 py-2.5">
+                    記住了！返回學習
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript：15 幅多層次繪本 SVG 與完整互動邏輯 ==================== -->
+    <script>
+        // 15 個生字專屬「多層次手繪繪本內嵌 SVG 插畫」（零濾鏡、高清晰度、前景/中景/背景層次豐富）
+        const CHAR_SVGS = {
+            "藏": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="bg-cang" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FCE8C8"/><stop offset="100%" stop-color="#E7F3EC"/>
+                        </linearGradient>
+                        <linearGradient id="leaf-cang" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#66B288"/><stop offset="100%" stop-color="#2E6B4E"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="280" height="210" fill="url(#bg-cang)"/>
+                    <!-- 背景暖陽與遠山 -->
+                    <circle cx="222" cy="45" r="20" fill="#F2B738" stroke="#6B533B" stroke-width="1.8"/>
+                    <path d="M-10,152 Q75,112 160,148 T290,132 L290,210 L-10,210 Z" fill="#C4DFCC"/>
+                    <!-- 中景山岩與藏寶箱 -->
+                    <path d="M172,158 Q195,126 232,142 Q252,154 244,178 L168,178 Z" fill="#B5A695" stroke="#6B533B" stroke-width="2"/>
+                    <rect x="152" y="144" width="38" height="26" rx="4" fill="#B87A44" stroke="#6B533B" stroke-width="2"/>
+                    <line x1="152" y1="154" x2="190" y2="154" stroke="#F2B738" stroke-width="3.5"/>
+                    <rect x="167" y="150" width="8" height="8" rx="1" fill="#F2B738" stroke="#6B533B" stroke-width="1.5"/>
+                    <!-- 探出頭戴官帽的古代大臣 -->
+                    <path d="M96,158 Q96,108 128,108 Q160,108 160,158 Z" fill="#3B5B78" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M108,110 L148,110 L142,95 L114,95 Z" fill="#2C3A47" stroke="#6B533B" stroke-width="2"/>
+                    <line x1="94" y1="102" x2="162" y2="102" stroke="#2C3A47" stroke-width="4" stroke-linecap="round"/>
+                    <!-- 大眼睛偷偷張望 -->
+                    <circle cx="120" cy="126" r="5.5" fill="#FFFFFF" stroke="#6B533B" stroke-width="1.6"/>
+                    <circle cx="122" cy="126" r="2.5" fill="#2C3A47"/>
+                    <circle cx="136" cy="126" r="5.5" fill="#FFFFFF" stroke="#6B533B" stroke-width="1.6"/>
+                    <circle cx="138" cy="126" r="2.5" fill="#2C3A47"/>
+                    <!-- 前景翡翠草叢貝茲曲線 -->
+                    <path d="M-10,210 C12,142 36,132 56,174 C68,118 96,122 106,174 C122,138 148,142 158,178 C176,128 210,128 225,176 C244,138 270,142 290,184 L290,210 Z" fill="url(#leaf-cang)" stroke="#6B533B" stroke-width="2.2"/>
+                    <path d="M52,78 Q64,70 72,80 Q62,86 52,78 Z" fill="#66B288" stroke="#6B533B" stroke-width="1.5"/>
+                </svg>
+            `,
+            "代": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="bg-dai" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#E6F2FA"/><stop offset="100%" stop-color="#FDF5E6"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="280" height="210" fill="url(#bg-dai)"/>
+                    <!-- 遠山與草地 -->
+                    <path d="M-10,148 Q140,124 290,148 L290,210 L-10,210 Z" fill="#89BC98" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 界碑木樁與大旗幟 -->
+                    <rect x="74" y="96" width="16" height="68" rx="3" fill="#B87A44" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M68,104 L96,104" stroke="#6B533B" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="186" y1="42" x2="186" y2="164" stroke="#6B533B" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M186,46 Q216,40 242,52 Q218,64 186,62 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 古代武士守護站立 -->
+                    <circle cx="136" cy="84" r="15" fill="#FAD7B8" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M120,76 Q136,60 152,76 Z" fill="#3B5B78" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M118,102 L154,102 L160,146 L112,146 Z" fill="#3D8B68" stroke="#6B533B" stroke-width="2"/>
+                    <rect x="116" y="122" width="40" height="8" fill="#F2B738" stroke="#6B533B" stroke-width="1.5"/>
+                    <line x1="126" y1="146" x2="122" y2="174" stroke="#2C3A47" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="146" y1="146" x2="150" y2="174" stroke="#2C3A47" stroke-width="5" stroke-linecap="round"/>
+                    <!-- 手持長矛 -->
+                    <line x1="166" y1="56" x2="166" y2="172" stroke="#8C5830" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M160,58 L172,58 L166,40 Z" fill="#DCE4EC" stroke="#6B533B" stroke-width="1.8"/>
+                </svg>
+            `,
+            "婚": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="bg-hun" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#F7A78B"/><stop offset="60%" stop-color="#FAD6A5"/><stop offset="100%" stop-color="#FDF3E1"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="280" height="210" fill="url(#bg-hun)"/>
+                    <!-- 中式圓形喜慶花窗 -->
+                    <circle cx="140" cy="110" r="78" fill="#FFFDF9" stroke="#C84630" stroke-width="3.5"/>
+                    <!-- 紅色雙喜燈籠 -->
+                    <ellipse cx="76" cy="54" rx="13" ry="16" fill="#E85A3C" stroke="#6B533B" stroke-width="2"/>
+                    <line x1="76" y1="70" x2="76" y2="82" stroke="#F2B738" stroke-width="2.5"/>
+                    <ellipse cx="204" cy="54" rx="13" ry="16" fill="#E85A3C" stroke="#6B533B" stroke-width="2"/>
+                    <line x1="204" y1="70" x2="204" y2="82" stroke="#F2B738" stroke-width="2.5"/>
+                    <!-- 雙喜窗花牌 -->
+                    <rect x="124" y="42" width="32" height="24" rx="4" fill="#E85A3C" stroke="#6B533B" stroke-width="1.8"/>
+                    <path d="M132,48 L132,60 M148,48 L148,60 M129,54 L151,54" stroke="#FCE08B" stroke-width="2.2"/>
+                    <!-- 交拜新人（新娘與新郎） -->
+                    <path d="M84,188 L90,124 L126,124 L132,188 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="2"/>
+                    <circle cx="108" cy="105" r="14" fill="#FAD7B8" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M92,94 Q108,78 124,94 Z" fill="#F2B738" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M148,188 L154,122 L190,122 L196,188 Z" fill="#C84630" stroke="#6B533B" stroke-width="2"/>
+                    <circle cx="172" cy="103" r="14" fill="#FAD7B8" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M156,93 L188,93 L182,82 L162,82 Z" fill="#2C3A47" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M124,146 Q140,138 156,146" fill="none" stroke="#E85A3C" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="140" cy="142" r="6" fill="#F2B738" stroke="#6B533B" stroke-width="1.6"/>
+                </svg>
+            `,
+            "俗": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#EBF4FA"/>
+                    <!-- 青山山谷背景 -->
+                    <path d="M-10,128 Q68,66 142,118 Q212,68 290,116 L290,210 L-10,210 Z" fill="#9BC4AA"/>
+                    <!-- 傳統廟會牌樓屋簷 -->
+                    <path d="M40,98 Q140,78 240,98 L226,116 L54,116 Z" fill="#3B5B78" stroke="#6B533B" stroke-width="2.2"/>
+                    <rect x="68" y="116" width="12" height="54" fill="#C84630" stroke="#6B533B" stroke-width="1.8"/>
+                    <rect x="200" y="116" width="12" height="54" fill="#C84630" stroke="#6B533B" stroke-width="1.8"/>
+                    <!-- 節慶紅燈籠串 -->
+                    <ellipse cx="102" cy="124" rx="9" ry="11" fill="#E86F3A" stroke="#6B533B" stroke-width="1.6"/>
+                    <ellipse cx="140" cy="122" rx="10" ry="12" fill="#E86F3A" stroke="#6B533B" stroke-width="1.6"/>
+                    <ellipse cx="178" cy="124" rx="9" ry="11" fill="#E86F3A" stroke="#6B533B" stroke-width="1.6"/>
+                    <!-- 村落石板廣場 -->
+                    <rect x="0" y="170" width="280" height="40" fill="#E6D8C3" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 穿著節慶服飾提燈籠逛廟會的村人 -->
+                    <circle cx="106" cy="138" r="10" fill="#FAD7B8" stroke="#6B533B" stroke-width="1.8"/>
+                    <path d="M94,149 L118,149 L122,182 L90,182 Z" fill="#3D8B68" stroke="#6B533B" stroke-width="1.8"/>
+                    <circle cx="174" cy="138" r="10" fill="#FAD7B8" stroke="#6B533B" stroke-width="1.8"/>
+                    <path d="M162,149 L186,149 L190,182 L158,182 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="1.8"/>
+                    <ellipse cx="140" cy="154" rx="8" ry="10" fill="#F2B738" stroke="#6B533B" stroke-width="1.8"/>
+                </svg>
+            `,
+            "福": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#FDF3E3"/>
+                    <!-- 豐收金黃田地背景 -->
+                    <path d="M-10,136 Q140,120 290,136 L290,210 L-10,210 Z" fill="#EBD08A" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 上方懸掛金色「福」字紅燈籠 -->
+                    <line x1="140" y1="0" x2="140" y2="24" stroke="#6B533B" stroke-width="2.5"/>
+                    <ellipse cx="140" cy="54" rx="32" ry="30" fill="#D94E34" stroke="#6B533B" stroke-width="2.5"/>
+                    <text x="140" y="64" text-anchor="middle" fill="#FCE08B" font-size="28" font-weight="900">福</text>
+                    <!-- 神明供桌與香爐 -->
+                    <rect x="66" y="128" width="148" height="16" rx="4" fill="#B87A44" stroke="#6B533B" stroke-width="2"/>
+                    <rect x="82" y="144" width="14" height="42" fill="#8C5830" stroke="#6B533B" stroke-width="2"/>
+                    <rect x="184" y="144" width="14" height="42" fill="#8C5830" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M122,106 L158,106 L152,128 L128,128 Z" fill="#F2B738" stroke="#6B533B" stroke-width="2"/>
+                    <line x1="134" y1="92" x2="134" y2="106" stroke="#C84630" stroke-width="2.5"/>
+                    <line x1="140" y1="88" x2="140" y2="106" stroke="#C84630" stroke-width="2.5"/>
+                    <line x1="146" y1="92" x2="146" y2="106" stroke="#C84630" stroke-width="2.5"/>
+                    <!-- 兩側豐收稻穗 -->
+                    <path d="M36,192 Q32,148 52,122" fill="none" stroke="#3D8B68" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="52" cy="122" rx="6" ry="11" transform="rotate(25 52 122)" fill="#F2B738" stroke="#6B533B" stroke-width="1.5"/>
+                    <path d="M244,192 Q248,148 228,122" fill="none" stroke="#3D8B68" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="228" cy="122" rx="6" ry="11" transform="rotate(-25 228 122)" fill="#F2B738" stroke="#6B533B" stroke-width="1.5"/>
+                </svg>
+            `,
+            "飾": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#FDF5EA"/>
+                    <!-- 垂掛流蘇的精緻絲巾布幔 -->
+                    <path d="M20,24 Q90,74 140,34 Q190,74 260,24 L260,56 Q190,98 140,58 Q90,98 20,56 Z" fill="#E88D72" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 中央亮晶晶蝴蝶結 -->
+                    <path d="M140,68 C114,44 106,86 138,74 C108,94 114,122 134,82 L146,82 C166,122 172,94 142,74 C174,86 166,44 140,68 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="2"/>
+                    <circle cx="140" cy="72" r="7" fill="#F2B738" stroke="#6B533B" stroke-width="1.8"/>
+                    <!-- 珍珠玉佩 -->
+                    <path d="M76,126 Q140,178 204,126" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="1 9" stroke-linecap="round"/>
+                    <path d="M76,126 Q140,178 204,126" fill="none" stroke="#6B533B" stroke-width="1.8" stroke-dasharray="1 9" stroke-linecap="round"/>
+                    <circle cx="140" cy="164" r="16" fill="#77C39E" stroke="#6B533B" stroke-width="2.2"/>
+                    <circle cx="140" cy="164" r="5" fill="#FDF5EA" stroke="#6B533B" stroke-width="1.8"/>
+                    <!-- 閃亮星芒 -->
+                    <path d="M68,94 L71,101 L78,104 L71,107 L68,114 L65,107 L58,104 L65,101 Z" fill="#F2B738" stroke="#6B533B" stroke-width="1.2"/>
+                    <path d="M212,94 L215,101 L222,104 L215,107 L212,114 L209,107 L202,104 L209,101 Z" fill="#F2B738" stroke="#6B533B" stroke-width="1.2"/>
+                </svg>
+            `,
+            "惜": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="bg-xi" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#344E6B"/><stop offset="100%" stop-color="#6B8BAE"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="280" height="210" fill="url(#bg-xi)"/>
+                    <!-- 日晷太陽與沙漏 -->
+                    <circle cx="66" cy="54" r="18" fill="#F2B738" stroke="#FFFFFF" stroke-width="2"/>
+                    <g transform="translate(216, 62)">
+                        <path d="M-12,-18 L12,-18 L2,0 L12,18 L-12,18 L-2,0 Z" fill="#FFFFFF" stroke="#6B533B" stroke-width="2"/>
+                        <path d="M-8,16 L8,16 L0,6 Z" fill="#F2B738"/>
+                        <rect x="-15" y="-21" width="30" height="4" rx="2" fill="#B87A44" stroke="#6B533B" stroke-width="1.5"/>
+                        <rect x="-15" y="17" width="30" height="4" rx="2" fill="#B87A44" stroke="#6B533B" stroke-width="1.5"/>
+                    </g>
+                    <!-- 溫暖愛心與閃耀時間光球 -->
+                    <circle cx="140" cy="92" r="42" fill="#FCE08B" fill-opacity="0.35"/>
+                    <path d="M140,124 C140,124 102,98 102,74 C102,58 116,50 128,56 C134,59 138,64 140,69 C142,64 146,59 152,56 C164,50 178,58 178,74 C178,98 140,124 140,124 Z" fill="#E86F3A" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <!-- 雙手輕捧 -->
+                    <path d="M62,158 Q96,168 136,144 Q122,128 96,138 Q76,144 58,138 Z" fill="#FAD7B8" stroke="#6B533B" stroke-width="2.2"/>
+                    <path d="M218,158 Q184,168 144,144 Q158,128 184,138 Q204,144 222,138 Z" fill="#FAD7B8" stroke="#6B533B" stroke-width="2.2"/>
+                </svg>
+            `,
+            "連": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#EBF5FA"/>
+                    <!-- 綠野山坡與蜿蜒鄉間道路 -->
+                    <path d="M-10,125 Q140,105 290,128 L290,210 L-10,210 Z" fill="#8CC09B"/>
+                    <path d="M-10,164 Q130,148 290,172 L290,210 L-10,210 Z" fill="#E3D1B5" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 奔馳的木輪馬車（車廂相連） -->
+                    <rect x="48" y="104" width="64" height="42" rx="6" fill="#B87A44" stroke="#6B533B" stroke-width="2.2"/>
+                    <path d="M56,104 Q80,82 104,104 Z" fill="#F2B738" stroke="#6B533B" stroke-width="1.8"/>
+                    <circle cx="64" cy="152" r="14" fill="#8C5830" stroke="#6B533B" stroke-width="2.5"/>
+                    <circle cx="64" cy="152" r="5" fill="#FCE08B"/>
+                    <circle cx="96" cy="152" r="14" fill="#8C5830" stroke="#6B533B" stroke-width="2.5"/>
+                    <circle cx="96" cy="152" r="5" fill="#FCE08B"/>
+                    <!-- 鐵鉤連接桿 -->
+                    <line x1="112" y1="132" x2="136" y2="132" stroke="#2C3A47" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="124" cy="132" r="5" fill="#E86F3A" stroke="#6B533B" stroke-width="1.8"/>
+                    <!-- 前方主車廂 -->
+                    <rect x="136" y="96" width="74" height="50" rx="6" fill="#E86F3A" stroke="#6B533B" stroke-width="2.2"/>
+                    <rect x="148" y="80" width="48" height="16" rx="4" fill="#FCE08B" stroke="#6B533B" stroke-width="1.8"/>
+                    <circle cx="154" cy="152" r="15" fill="#8C5830" stroke="#6B533B" stroke-width="2.5"/>
+                    <circle cx="154" cy="152" r="5" fill="#FCE08B"/>
+                    <circle cx="192" cy="152" r="15" fill="#8C5830" stroke="#6B533B" stroke-width="2.5"/>
+                    <circle cx="192" cy="152" r="5" fill="#FCE08B"/>
+                    <!-- 飛揚塵土 -->
+                    <circle cx="30" cy="156" r="7" fill="#FFFFFF" opacity="0.8"/>
+                    <circle cx="20" cy="148" r="5" fill="#FFFFFF" opacity="0.7"/>
+                </svg>
+            `,
+            "郎": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#FDF3E1"/>
+                    <!-- 書香門第大宅院門樓 -->
+                    <rect x="156" y="64" width="106" height="118" fill="#D5C7B4" stroke="#6B533B" stroke-width="2.2"/>
+                    <path d="M146,64 Q209,42 272,64 Z" fill="#3B5B78" stroke="#6B533B" stroke-width="2.2"/>
+                    <path d="M188,182 L188,128 Q209,108 230,128 L230,182 Z" fill="#6B533B"/>
+                    <!-- 青石板地面 -->
+                    <rect x="0" y="180" width="280" height="30" fill="#B5A897" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 意氣風發的年輕書生拿著書卷 -->
+                    <path d="M84,106 L116,106 L124,180 L76,180 Z" fill="#3D8B68" stroke="#6B533B" stroke-width="2.2"/>
+                    <circle cx="100" cy="84" r="16" fill="#FAD7B8" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M84,74 L116,74 L112,62 L88,62 Z" fill="#2C3A47" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 手持書卷 -->
+                    <rect x="112" y="114" width="26" height="10" rx="4" transform="rotate(-22 125 119)" fill="#FFFDF9" stroke="#6B533B" stroke-width="2"/>
+                    <line x1="120" y1="112" x2="124" y2="121" stroke="#E86F3A" stroke-width="2.5"/>
+                </svg>
+            `,
+            "互": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#FDF8EE"/>
+                    <!-- 上下兩條橫木 -->
+                    <rect x="34" y="34" width="212" height="14" rx="6" fill="#B87A44" stroke="#6B533B" stroke-width="2.2"/>
+                    <rect x="34" y="162" width="212" height="14" rx="6" fill="#B87A44" stroke="#6B533B" stroke-width="2.2"/>
+                    <!-- 兩雙手緊緊相握 -->
+                    <path d="M22,94 L98,94 Q118,94 126,106 L154,106 Q164,106 164,116 Q164,124 150,124 L95,124 L22,124 Z" fill="#FAD7B8" stroke="#6B533B" stroke-width="2.4"/>
+                    <rect x="20" y="90" width="28" height="38" rx="4" fill="#3D8B68" stroke="#6B533B" stroke-width="2.2"/>
+                    <path d="M258,86 L176,86 Q156,86 148,98 L124,98 Q114,98 114,108 Q114,116 128,116 L180,116 L258,116 Z" fill="#F4C59E" stroke="#6B533B" stroke-width="2.4"/>
+                    <rect x="232" y="82" width="28" height="38" rx="4" fill="#E86F3A" stroke="#6B533B" stroke-width="2.2"/>
+                    <!-- 愛心連結意象 -->
+                    <path d="M140,78 C140,78 126,66 126,58 C126,52 133,49 140,54 C147,49 154,52 154,58 C154,66 140,78 140,78 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="1.8"/>
+                </svg>
+            `,
+            "酒": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#F9F1E4"/>
+                    <!-- 木桌 -->
+                    <rect x="0" y="158" width="280" height="52" fill="#B87A44" stroke="#6B533B" stroke-width="2.2"/>
+                    <!-- 三滴晶瑩水珠滴入（代表三點水） -->
+                    <path d="M58,56 Q65,70 58,76 Q51,70 58,56 Z" fill="#3B82B8" stroke="#6B533B" stroke-width="1.6"/>
+                    <path d="M46,90 Q53,104 46,110 Q39,104 46,90 Z" fill="#3B82B8" stroke="#6B533B" stroke-width="1.6"/>
+                    <path d="M58,124 Q65,138 58,144 Q51,138 58,124 Z" fill="#3B82B8" stroke="#6B533B" stroke-width="1.6"/>
+                    <!-- 繫著紅布的粗陶酒罈 -->
+                    <path d="M108,74 Q76,104 86,148 Q92,166 134,166 Q176,166 182,148 Q192,104 160,74 Z" fill="#D96B43" stroke="#6B533B" stroke-width="2.5"/>
+                    <path d="M104,62 L164,62 L170,82 Q152,76 134,82 Q116,76 98,82 Z" fill="#C84630" stroke="#6B533B" stroke-width="2"/>
+                    <line x1="104" y1="72" x2="164" y2="72" stroke="#F2B738" stroke-width="3"/>
+                    <!-- 罈身清楚標有「酉」字 -->
+                    <circle cx="134" cy="122" r="24" fill="#FFFFFF" stroke="#6B533B" stroke-width="2.2"/>
+                    <text x="134" y="131" text-anchor="middle" fill="#2C3A47" font-size="26" font-weight="900">酉</text>
+                    <!-- 小酒杯 -->
+                    <path d="M204,126 L238,126 L232,164 L210,164 Z" fill="#E6D8C3" stroke="#6B533B" stroke-width="2"/>
+                    <ellipse cx="221" cy="126" rx="17" ry="4.5" fill="#F2B738" stroke="#6B533B" stroke-width="1.6"/>
+                </svg>
+            `,
+            "參": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="bg-can" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#273C56"/><stop offset="100%" stop-color="#587B9C"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="280" height="210" fill="url(#bg-can)"/>
+                    <!-- 夜空中閃耀的三顆星辰 -->
+                    <path d="M140,18 L144,28 L155,29 L146,36 L149,47 L140,41 L131,47 L134,36 L125,29 L136,28 Z" fill="#FCE08B" stroke="#6B533B" stroke-width="1.5"/>
+                    <path d="M92,36 L95,44 L104,45 L97,51 L99,60 L92,55 L85,60 L87,51 L80,45 L89,44 Z" fill="#FCE08B" stroke="#6B533B" stroke-width="1.5"/>
+                    <path d="M188,36 L191,44 L200,45 L193,51 L195,60 L188,55 L181,60 L183,51 L176,45 L185,44 Z" fill="#FCE08B" stroke="#6B533B" stroke-width="1.5"/>
+                    <!-- 伸出三道光芒 -->
+                    <line x1="120" y1="68" x2="104" y2="96" stroke="#FCE08B" stroke-width="2.5" stroke-dasharray="5 4"/>
+                    <line x1="140" y1="64" x2="140" y2="96" stroke="#FCE08B" stroke-width="2.5" stroke-dasharray="5 4"/>
+                    <line x1="160" y1="68" x2="176" y2="96" stroke="#FCE08B" stroke-width="2.5" stroke-dasharray="5 4"/>
+                    <!-- 草坡與仰望人影 -->
+                    <path d="M-10,162 Q140,145 290,162 L290,210 L-10,210 Z" fill="#599674"/>
+                    <circle cx="140" cy="118" r="13" fill="#FAD7B8" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M126,132 L154,132 L160,174 L120,174 Z" fill="#E86F3A" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M126,138 L104,114 M154,138 L176,114" stroke="#FAD7B8" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+            `,
+            "精": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#FDF8EE"/>
+                    <!-- 圓形竹篩與飽滿稻米粒 -->
+                    <ellipse cx="126" cy="138" rx="78" ry="34" fill="#B87A44" stroke="#6B533B" stroke-width="2.5"/>
+                    <ellipse cx="126" cy="132" rx="68" ry="27" fill="#E6C280" stroke="#6B533B" stroke-width="1.8"/>
+                    <path d="M68,134 Q126,90 184,134 Q126,150 68,134 Z" fill="#FFFFFF" stroke="#6B533B" stroke-width="2"/>
+                    <ellipse cx="110" cy="118" rx="5" ry="2.5" fill="#F2B738"/>
+                    <ellipse cx="132" cy="112" rx="5" ry="2.5" fill="#F2B738"/>
+                    <ellipse cx="148" cy="122" rx="5" ry="2.5" fill="#F2B738"/>
+                    <!-- 青翠發芽新葉與金黃稻穗 -->
+                    <path d="M214,174 Q214,118 242,92 Q232,128 214,148" fill="#3D8B68" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M214,174 Q202,130 180,114 Q196,138 214,154" fill="#66B288" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 璀璨星芒 -->
+                    <path d="M126,56 L130,68 L142,72 L130,76 L126,88 L122,76 L110,72 L122,68 Z" fill="#F2B738" stroke="#6B533B" stroke-width="1.6"/>
+                    <path d="M74,78 L76,84 L82,86 L76,88 L74,94 L72,88 L66,86 L72,84 Z" fill="#F2B738" stroke="#6B533B" stroke-width="1.2"/>
+                </svg>
+            `,
+            "敬": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#FDF6EA"/>
+                    <!-- 學堂木地板 -->
+                    <rect x="0" y="176" width="280" height="34" fill="#B87A44" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 捧著草本花束、恭敬鞠躬的謙遜學童 -->
+                    <path d="M64,176 L74,118 L104,124 L100,176 Z" fill="#3B82B8" stroke="#6B533B" stroke-width="2.2"/>
+                    <circle cx="96" cy="100" r="14" fill="#FAD7B8" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M82,96 Q96,82 110,94" fill="none" stroke="#2C3A47" stroke-width="4" stroke-linecap="round"/>
+                    <!-- 草本花束 -->
+                    <path d="M104,132 L132,126" stroke="#FAD7B8" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M128,134 L142,112 M132,134 L148,118" stroke="#3D8B68" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="142" cy="110" r="5" fill="#F2B738" stroke="#6B533B" stroke-width="1.4"/>
+                    <circle cx="150" cy="116" r="5" fill="#E86F3A" stroke="#6B533B" stroke-width="1.4"/>
+                    <!-- 右側手持戒尺的老師 -->
+                    <path d="M184,176 L188,112 L220,112 L224,176 Z" fill="#3D8B68" stroke="#6B533B" stroke-width="2.2"/>
+                    <circle cx="204" cy="92" r="15" fill="#FAD7B8" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M190,84 Q204,70 218,84 Z" fill="#2C3A47"/>
+                    <rect x="166" y="106" width="8" height="36" rx="2" transform="rotate(-24 170 124)" fill="#8C5830" stroke="#6B533B" stroke-width="1.8"/>
+                </svg>
+            `,
+            "響": `
+                <svg viewBox="0 0 280 210" class="w-full h-full">
+                    <rect width="280" height="210" fill="#FDF7EB"/>
+                    <!-- 鄉村古寺屋簷 -->
+                    <path d="M18,38 Q140,20 262,38 L248,54 L32,54 Z" fill="#3B5B78" stroke="#6B533B" stroke-width="2.2"/>
+                    <!-- 擴散的金色音波圓圈 -->
+                    <circle cx="144" cy="114" r="46" fill="none" stroke="#F2B738" stroke-width="2.8" stroke-dasharray="8 6"/>
+                    <circle cx="144" cy="114" r="66" fill="none" stroke="#E86F3A" stroke-width="2.2" stroke-dasharray="10 8"/>
+                    <circle cx="144" cy="114" r="86" fill="none" stroke="#3D8B68" stroke-width="1.8" stroke-dasharray="12 10"/>
+                    <!-- 青銅大鐘 -->
+                    <rect x="137" y="54" width="14" height="14" fill="#6B533B"/>
+                    <path d="M112,144 L120,80 Q144,64 168,80 L176,144 Q144,152 112,144 Z" fill="#F2B738" stroke="#6B533B" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="116" y1="126" x2="172" y2="126" stroke="#6B533B" stroke-width="2"/>
+                    <circle cx="144" cy="148" r="7" fill="#8C5830" stroke="#6B533B" stroke-width="2"/>
+                    <!-- 木槌敲響鐘身 -->
+                    <line x1="66" y1="54" x2="66" y2="112" stroke="#6B533B" stroke-width="2"/>
+                    <rect x="46" y="106" width="56" height="12" rx="5" transform="rotate(-12 74 112)" fill="#B87A44" stroke="#6B533B" stroke-width="2"/>
+                    <path d="M106,102 L98,94 M106,112 L96,114" stroke="#E86F3A" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            `
+        };
+
+        // 15 個生字完整教學資料（精準對應課本第 122 頁）
+        const WORDS_DATA = [
+            {
+                char: "藏",
+                zhuyin: { chars: "ㄘㄤ", tone: "ˊ", neutral: false },
+                radical: "艸",
+                outStrokes: 14,
+                totalStrokes: 18,
+                words: ["躲藏", "收藏", "寶藏"],
+                structure: "艹 + 臣 + 戈",
+                storyTitle: "草叢裡躲著一位古代大臣！",
+                storyDesc: "茂密的「艸」（草叢）與山岩後面，頭戴官帽的「臣」子拿著「戈」矛，睜大眼睛守護著藏寶箱，把寶物好好「躲藏」起來！",
+                chant: "「草」叢下面有「臣」子，拿著「戈」矛躲起來！",
+                parts: ["艹", "臣", "戈"],
+                tip: "部首是「艸」部（寫成艹），部首外 14 畫，總共 18 畫，寫的時候筆順要仔細喔！"
+            },
+            {
+                char: "代",
+                zhuyin: { chars: "ㄉㄞ", tone: "ˋ", neutral: false },
+                radical: "人",
+                outStrokes: 3,
+                totalStrokes: 5,
+                words: ["代表", "古代", "代替"],
+                structure: "亻 + 弋",
+                storyTitle: "守護界碑與旗幟的古代武士！",
+                storyDesc: "左邊是「亻」（人），右邊是「弋」（木樁與旗幟），武士站在木樁旁手持長矛與旗幟，「代表」國家守護邊界！",
+                chant: "一個「人」拿「弋」旗，站在木樁當「代」表！",
+                parts: ["亻", "弋"],
+                tip: "右邊是「弋」（一ˋ），沒有那一撇，千萬不要多加一撇寫成「戈」喔！"
+            },
+            {
+                char: "婚",
+                zhuyin: { chars: "ㄏㄨㄣ", tone: "", neutral: false },
+                radical: "女",
+                outStrokes: 8,
+                totalStrokes: 11,
+                words: ["結婚", "婚禮", "新婚"],
+                structure: "女 + 昏",
+                storyTitle: "黃昏夕陽下的中式喜慶婚禮！",
+                storyDesc: "黃「昏」夕陽西下時，喜慶花窗前掛起紅色雙喜燈籠，「女」孩頭戴鳳冠與新郎交拜，舉辦熱鬧的「婚」禮！",
+                chant: "「女」孩在黃「昏」時，開開心心去結「婚」！",
+                parts: ["女", "昏"],
+                tip: "部首是左邊的「女」部，右邊「昏」的上面是「氏」，下面是一個「日」，共 11 畫。"
+            },
+            {
+                char: "俗",
+                zhuyin: { chars: "ㄙㄨ", tone: "ˊ", neutral: false },
+                radical: "人",
+                outStrokes: 7,
+                totalStrokes: 9,
+                words: ["風俗", "習俗", "俗語"],
+                structure: "亻 + 谷",
+                storyTitle: "青山山谷村落裡的熱鬧廟會！",
+                storyDesc: "住在青山山「谷」村落裡的「人」們，穿著節慶服飾、提著紅燈籠逛廟會，這就是代代相傳的「風俗」！",
+                chant: "山「谷」裡的「人」，各有各的風「俗」！",
+                parts: ["亻", "谷"],
+                tip: "左邊是「亻」（人字旁），右邊是山「谷」的「谷」，一共有 9 畫。"
+            },
+            {
+                char: "福",
+                zhuyin: { chars: "ㄈㄨ", tone: "ˊ", neutral: false },
+                radical: "示",
+                outStrokes: 9,
+                totalStrokes: 13,
+                words: ["幸福", "祝福", "福氣"],
+                structure: "礻 + 一 + 口 + 田",
+                storyTitle: "供桌香爐祈平安，稻穗滿田真幸福！",
+                storyDesc: "左邊「礻」（示字旁）代表神明保佑，「一」間屋子裡有「口」（全家人）與金黃豐收的「田」地，這就是最大的「福」氣！",
+                chant: "神「示」保佑「一」家「口」，有「田」可種真幸「福」！",
+                parts: ["礻", "一", "口", "田"],
+                tip: "左邊是「示」部（寫成示字旁礻，只有一點），不是衣字旁「衤」（兩點）喔！"
+            },
+            {
+                char: "飾",
+                zhuyin: { chars: "ㄕ", tone: "ˋ", neutral: false },
+                radical: "食",
+                outStrokes: 5,
+                totalStrokes: 13,
+                words: ["裝飾", "服飾", "首飾"],
+                structure: "飠 + 𠂉 + 巾",
+                storyTitle: "絲巾布幔、珍珠玉佩與亮晶晶蝴蝶結！",
+                storyDesc: "左邊是「飠」（食字旁），吃飽後精神飽滿，用精緻的絲「巾」、珍珠玉佩與蝴蝶結來「裝飾」打扮！",
+                chant: "吃飽「食」物精神好，拿塊絲「巾」來裝「飾」！",
+                parts: ["飠", "𠂉", "巾"],
+                tip: "部首是左邊的「食」部（5 畫），右上方有一撇一橫（𠂉），底下才是「巾」！"
+            },
+            {
+                char: "惜",
+                zhuyin: { chars: "ㄒㄧ", tone: "ˊ", neutral: false },
+                radical: "心",
+                outStrokes: 8,
+                totalStrokes: 11,
+                words: ["愛惜", "可惜", "珍惜"],
+                structure: "忄 + 昔",
+                storyTitle: "雙手輕捧溫暖愛心與時間光球！",
+                storyDesc: "左邊是「忄」（豎心旁），右邊是「昔」（過去的時光），用「心」懷念日晷與沙漏走過的歲月，懂得「珍惜」每分每秒！",
+                chant: "用「心」懷念「昔」日時光，懂得珍「惜」不浪費！",
+                parts: ["忄", "昔"],
+                tip: "部首是「心」部（寫成豎心旁忄），先寫左右兩點，再寫中間一豎，總共 11 畫。"
+            },
+            {
+                char: "連",
+                zhuyin: { chars: "ㄌㄧㄢ", tone: "ˊ", neutral: false },
+                radical: "辵",
+                outStrokes: 7,
+                totalStrokes: 11,
+                words: ["連接", "連忙", "連續"],
+                structure: "車 + 辶",
+                storyTitle: "鄉間道路上奔馳相連的木輪馬車！",
+                storyDesc: "兩節木輪馬「車」用鐵鉤緊緊「連接」在一起，在蜿蜒的鄉間道路「辶」（辵部）上揚起塵土向前奔馳！",
+                chant: "「車」子在路「辶」上走，一節一節「連」起來！",
+                parts: ["車", "辶"],
+                tip: "部首是「辵」（ㄔㄨㄛˋ，寫成辶），筆順要先寫裡面的「車」，最後才寫外面的「辶」！"
+            },
+            {
+                char: "郎",
+                zhuyin: { chars: "ㄌㄤ", tone: "ˊ", neutral: false },
+                radical: "邑",
+                outStrokes: 6,
+                totalStrokes: 9,
+                words: ["新郎", "牛郎", "郎中"],
+                structure: "良 + 阝",
+                storyTitle: "書香門第大宅院前的年輕書生！",
+                storyDesc: "左邊是「良」（善良優秀），右邊是「阝」（邑部，代表大宅院與城鎮），書香大宅院裡拿著書卷的年輕書生就稱為「郎」！",
+                chant: "善「良」青年住「邑」村，大家叫他好「郎」君！",
+                parts: ["良", "阝"],
+                tip: "右耳旁是「邑」部（代表城鎮），而且「良」在左邊時，最後一捺要變成一點喔！"
+            },
+            {
+                char: "互",
+                zhuyin: { chars: "ㄏㄨ", tone: "ˋ", neutral: false },
+                radical: "二",
+                outStrokes: 2,
+                totalStrokes: 4,
+                words: ["互相", "互動", "互助"],
+                structure: "一 + 彑 + 一",
+                storyTitle: "上下橫木之間，兩雙手緊緊相握！",
+                storyDesc: "上下兩條橫木（二部）之間，兩雙溫暖的手緊緊交扣相握，點亮愛心連結，代表彼此「互相」幫忙！",
+                chant: "上下「二」橫緊緊扣，你幫我來我「互」助！",
+                parts: ["一", "彑", "一"],
+                tip: "「互」只有 4 畫，部首是「二」部！筆順是：橫、撇折、橫折、橫。"
+            },
+            {
+                char: "酒",
+                zhuyin: { chars: "ㄐㄧㄡ", tone: "ˇ", neutral: false },
+                radical: "酉",
+                outStrokes: 3,
+                totalStrokes: 10,
+                words: ["美酒", "酒杯", "酒精"],
+                structure: "氵 + 酉",
+                storyTitle: "三滴水珠滴入繫紅布的「酉」字酒罈！",
+                storyDesc: "左邊「氵」（三點水）滴入繫著紅布的粗陶「酉」字酒罈裡，釀出香氣四溢的美「酒」！",
+                chant: "三點「水」裝進「酉」酒罈，裡面一橫別忘記！",
+                parts: ["氵", "酉"],
+                tip: "【超級易錯字】1. 部首是「酉」部（不是水部）！ 2. 「酉」裡面有一橫，不要寫成「西」！"
+            },
+            {
+                char: "參",
+                zhuyin: { chars: "ㄘㄢ", tone: "", neutral: false },
+                radical: "厶",
+                outStrokes: 9,
+                totalStrokes: 11,
+                words: ["參加", "參觀", "參考"],
+                structure: "厽 + 人 + 彡",
+                storyTitle: "夜空三顆星辰下，仰望星光來參加！",
+                storyDesc: "夜空上方三顆「厶」星辰閃耀光芒，下方「人」影張開雙臂仰望星空、伸出「彡」道光芒，快樂「參」加觀星夜！",
+                chant: "頭頂三個「厶」，張臂「人」兒帶「彡」彩，快樂來「參」加！",
+                parts: ["厽", "人", "彡"],
+                tip: "部首是「厶」（ㄙ）部，一共有 11 畫，底下是三撇「彡」，方向要整齊平行喔！"
+            },
+            {
+                char: "精",
+                zhuyin: { chars: "ㄐㄧㄥ", tone: "", neutral: false },
+                radical: "米",
+                outStrokes: 8,
+                totalStrokes: 14,
+                words: ["精神", "精彩", "精緻"],
+                structure: "米 + 青",
+                storyTitle: "金黃稻米粒與青翠發芽新葉散發星芒！",
+                storyDesc: "左邊是飽滿潔白的「米」，右邊是「青」翠發芽的新葉，挑選出最純淨優質的好米，散發璀璨星芒，就是「精」華！",
+                chant: "挑出「青」純優質「米」，精神百倍最「精」彩！",
+                parts: ["米", "青"],
+                tip: "左邊「米」字當偏旁時，最後一筆捺要變成點，右下「月」的第一筆要寫成直豎！"
+            },
+            {
+                char: "敬",
+                zhuyin: { chars: "ㄐㄧㄥ", tone: "ˋ", neutral: false },
+                radical: "攴",
+                outStrokes: 9,
+                totalStrokes: 13,
+                words: ["尊敬", "敬禮", "敬愛"],
+                structure: "苟 + 攵",
+                storyTitle: "捧著草本花束恭敬鞠躬行禮的學童！",
+                storyDesc: "謙遜的學童捧著草本花束、恭敬彎腰行禮（「苟」字），右邊手持戒尺的老師（「攵」攴部）點頭嘉許，彼此「敬」重有禮！",
+                chant: "左邊「苟」且不馬虎，右邊「攵」旁有禮貌，大家「敬」愛你！",
+                parts: ["苟", "攵"],
+                tip: "【課本小偵探專欄】這不是艹！左上方不是艸部，是「苟」；部首是右邊的「攴（ㄆㄨ，寫成攵）」部，13 畫！"
+            },
+            {
+                char: "響",
+                zhuyin: { chars: "ㄒㄧㄤ", tone: "ˇ", neutral: false },
+                radical: "音",
+                outStrokes: 12,
+                totalStrokes: 21,
+                words: ["響亮", "影響", "音響"],
+                structure: "鄉 + 音",
+                storyTitle: "古寺青銅大鐘敲響，擴散金色音波！",
+                storyDesc: "鄉村古寺屋簷下的青銅大鐘被木槌敲擊，擴散出一圈圈金色聲「音」波紋傳遍家「鄉」，鐘聲嘹亮真「響」亮！",
+                chant: "家「鄉」傳來美妙「音」，鐘聲嘹亮真「響」亮！",
+                parts: ["鄉", "音"],
+                tip: "【本課筆畫王】總共有 21 畫！部首是底下的「音」部，寫的時候上下結構要對齊喔！"
+            }
+        ];
+
+        // 應用程式狀態
+        const AppState = {
+            currentTab: 'learn',
+            currentIndex: 0,
+            stars: 0,
+            builder: {
+                questions: [],
+                index: 0,
+                selected: []
+            },
+            quiz: {
+                questions: [],
+                index: 0,
+                score: 0,
+                combo: 0,
+                answered: false
+            }
+        };
+
+        // 輔助工具：產生標準直式注音 HTML（支援輕聲正上方、二三四聲右上角）
+        function createZhuyinHTML(zObj) {
+            const neutralHtml = zObj.neutral ? `<span class="zhuyin-neutral">˙</span>` : '';
+            const charsHtml = zObj.chars.split('').map(ch => `<span>${ch}</span>`).join('');
+            const toneHtml = (!zObj.neutral && zObj.tone) ? `<span class="zhuyin-tone">${zObj.tone}</span>` : '';
+            return `
+                <div class="zhuyin-wrap">
+                    ${neutralHtml}
+                    <div class="zhuyin-body">
+                        <div class="flex flex-col items-center">${charsHtml}</div>
+                        ${toneHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 輔助工具：國語語音朗讀
+        function speakMandarin(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'zh-TW';
+                utter.rate = 0.88;
+                utter.pitch = 1.05;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        // 輔助工具：增加星星積分
+        function awardStars(count) {
+            AppState.stars += count;
+            const starEl = document.getElementById('starCount');
+            starEl.textContent = AppState.stars;
+            starEl.parentElement.classList.add('scale-110', 'bg-amber-200');
+            setTimeout(() => {
+                starEl.parentElement.classList.remove('scale-110', 'bg-amber-200');
+            }, 300);
+        }
+
+        // 輔助工具：陣列隨機洗牌
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // ==================== 分頁切換控制器 ====================
+        function switchTab(tab) {
+            AppState.currentTab = tab;
+            const tabs = ['learn', 'builder', 'quiz'];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    sec.classList.remove('hidden');
+                    btn.classList.remove('text-earthDark', 'hover:bg-yellowSoft', 'hover:bg-orangeSoft');
+                    btn.classList.add(t === 'quiz' ? 'bg-warmOrange' : 'bg-forestGreen', 'text-white', 'shadow-sm');
+                } else {
+                    sec.classList.add('hidden');
+                    btn.classList.remove('bg-forestGreen', 'bg-warmOrange', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-earthDark');
+                }
+            });
+        }
+
+        // ==================== 模式一：渲染 15 張縮圖網格與大型展示台 ====================
+        function renderCharGrid() {
+            const gridEl = document.getElementById('charGrid');
+            gridEl.innerHTML = '';
+
+            WORDS_DATA.forEach((item, idx) => {
+                const isActive = idx === AppState.currentIndex;
+                const cardBtn = document.createElement('button');
+                cardBtn.type = 'button';
+                cardBtn.className = `rounded-2xl p-2 sm:p-2.5 border-2 transition-all flex items-center justify-between gap-2 text-left cursor-pointer ${
+                    isActive
+                        ? 'bg-yellowSoft border-warmOrange shadow-md scale-[1.02]'
+                        : 'bg-creamBg/70 border-earthBorder hover:border-earthDark hover:bg-cardWhite'
+                }`;
+
+                cardBtn.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-11 h-9 sm:w-12 sm:h-10 rounded-xl border border-earthBorder overflow-hidden shrink-0 bg-cardWhite">
+                            ${CHAR_SVGS[item.char]}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-kai text-2xl sm:text-3xl font-black text-inkDark leading-none">${item.char}</span>
+                                <span class="text-xs text-inkDark">${createZhuyinHTML(item.zhuyin)}</span>
+                            </div>
+                            <div class="text-[11px] font-black text-earthDark mt-1 truncate">
+                                ${item.radical}部・${item.totalStrokes}畫
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                cardBtn.addEventListener('click', () => {
+                    selectCharacter(idx);
+                    document.getElementById('learningStage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                });
+
+                gridEl.appendChild(cardBtn);
+            });
+        }
+
+        function selectCharacter(idx) {
+            AppState.currentIndex = idx;
+            const item = WORDS_DATA[idx];
+            renderCharGrid();
+
+            document.getElementById('stageRadical').textContent = item.radical;
+            document.getElementById('stageStrokes').textContent = `${item.outStrokes} / ${item.totalStrokes}`;
+            document.getElementById('stageSvgBox').innerHTML = CHAR_SVGS[item.char];
+            document.getElementById('stageChar').textContent = item.char;
+            document.getElementById('stageZhuyin').innerHTML = createZhuyinHTML(item.zhuyin);
+
+            document.getElementById('stageStructure').textContent = `部件組合：${item.structure}`;
+            document.getElementById('stageStoryTitle').textContent = item.storyTitle;
+            document.getElementById('stageStoryDesc').textContent = item.storyDesc;
+            document.getElementById('stageChant').textContent = item.chant;
+
+            // 渲染部件積木公式
+            const formulaEl = document.getElementById('stageFormula');
+            formulaEl.innerHTML = `
+                <span class="text-xs font-black text-earthDark">拆字積木：</span>
+                ${item.parts.map(p => `<span class="bg-cardWhite border-2 border-earthDark text-inkDark font-black px-3 py-1 rounded-xl text-base shadow-sm">${p}</span>`).join('<span class="font-black text-warmOrange">+</span>')}
+                <span class="font-black text-warmOrange">=</span>
+                <span class="bg-warmOrange text-white border-2 border-earthDark font-kai font-black px-3.5 py-1 rounded-xl text-lg shadow-sm">${item.char}</span>
+            `;
+
+            // 渲染造詞按鈕（使用 addEventListener 綁定語音朗讀）
+            const wordsContainer = document.getElementById('stageWords');
+            wordsContainer.innerHTML = '';
+            item.words.forEach(word => {
+                const wBtn = document.createElement('button');
+                wBtn.type = 'button';
+                wBtn.className = 'wood-btn bg-creamBg hover:bg-greenSoft text-inkDark px-3 py-1 text-sm sm:text-base font-black flex items-center gap-1.5';
+                wBtn.innerHTML = `
+                    <span>${word}</span>
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-forestGreen" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                `;
+                wBtn.addEventListener('click', () => speakMandarin(word));
+                wordsContainer.appendChild(wBtn);
+            });
+
+            document.getElementById('stageTip').textContent = item.tip;
+        }
+
+        // ==================== 模式二：拆字拼拼樂 ====================
+        function initBuilder() {
+            AppState.builder.questions = shuffle(WORDS_DATA).slice(0, 10);
+            AppState.builder.index = 0;
+            renderBuilderQuestion();
+        }
+
+        function renderBuilderQuestion() {
+            const q = AppState.builder.questions[AppState.builder.index];
+            AppState.builder.selected = [];
+
+            document.getElementById('builderProgress').textContent = AppState.builder.index + 1;
+            document.getElementById('builderSvgBox').innerHTML = CHAR_SVGS[q.char];
+            document.getElementById('builderZhuyinText').textContent = (q.zhuyin.neutral ? '˙' : '') + q.zhuyin.chars + q.zhuyin.tone;
+            document.getElementById('builderRadicalText').textContent = `${q.radical}部 (${q.totalStrokes}畫)`;
+            document.getElementById('builderChantText').textContent = q.chant;
+
+            const resultSlot = document.getElementById('builderResultSlot');
+            resultSlot.textContent = '？';
+            resultSlot.className = 'w-20 h-20 rounded-2xl border-3 border-dashed border-forestGreen bg-cardWhite flex items-center justify-center font-kai text-5xl font-black text-earthBorder transition-all';
+
+            const feedbackEl = document.getElementById('builderFeedback');
+            feedbackEl.classList.add('hidden');
+            feedbackEl.innerHTML = '';
+
+            // 準備候選積木（正確部件 + 干擾項共 5~6 個）
+            const distractors = ["木", "氵", "口", "日", "月", "心", "欠", "西", "衤", "竹", "戈", "女", "土", "火"];
+            const extraCount = Math.max(3, 6 - q.parts.length);
+            const pickedDistractors = shuffle(distractors.filter(d => !q.parts.includes(d))).slice(0, extraCount);
+            const poolParts = shuffle([...q.parts, ...pickedDistractors]);
+
+            renderBuilderSlots();
+
+            const poolEl = document.getElementById('builderPool');
+            poolEl.innerHTML = '';
+            poolParts.forEach((part, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `pool-btn-${idx}`;
+                btn.className = 'wood-btn w-16 h-16 sm:w-18 sm:h-18 bg-yellowSoft hover:bg-sunYellow text-2xl sm:text-3xl font-black text-inkDark flex items-center justify-center';
+                btn.textContent = part;
+                btn.addEventListener('click', () => handlePickBuilderPart(part, idx));
+                poolEl.appendChild(btn);
+            });
+        }
+
+        function renderBuilderSlots() {
+            const q = AppState.builder.questions[AppState.builder.index];
+            const slotsEl = document.getElementById('builderSlots');
+            slotsEl.innerHTML = '';
+
+            for (let i = 0; i < q.parts.length; i++) {
+                const picked = AppState.builder.selected[i];
+                if (picked) {
+                    const slotBtn = document.createElement('button');
+                    slotBtn.type = 'button';
+                    slotBtn.className = 'wood-btn w-16 h-16 bg-forestGreen text-white text-2xl font-black flex items-center justify-center animate-pop';
+                    slotBtn.textContent = picked.part;
+                    slotBtn.title = '點擊取回積木';
+                    slotBtn.addEventListener('click', () => handleRemoveBuilderPart(i));
+                    slotsEl.appendChild(slotBtn);
+                } else {
+                    const emptyDiv = document.createElement('div');
+                    emptyDiv.className = 'w-16 h-16 rounded-2xl bg-cardWhite border-2 border-dashed border-earthDark/40 text-earthBorder text-xs font-black flex items-center justify-center';
+                    emptyDiv.textContent = `積木 ${i + 1}`;
+                    slotsEl.appendChild(emptyDiv);
+                }
+
+                if (i < q.parts.length - 1) {
+                    const plusSpan = document.createElement('span');
+                    plusSpan.className = 'text-xl font-black text-earthDark';
+                    plusSpan.textContent = '+';
+                    slotsEl.appendChild(plusSpan);
+                }
+            }
+        }
+
+        function handlePickBuilderPart(part, btnIdx) {
+            const q = AppState.builder.questions[AppState.builder.index];
+            if (AppState.builder.selected.length >= q.parts.length) return;
+
+            const btn = document.getElementById(`pool-btn-${btnIdx}`);
+            if (btn) btn.disabled = true;
+
+            AppState.builder.selected.push({ part, btnIdx });
+            renderBuilderSlots();
+
+            if (AppState.builder.selected.length === q.parts.length) {
+                verifyBuilderAnswer();
+            }
+        }
+
+        function handleRemoveBuilderPart(slotIdx) {
+            const removed = AppState.builder.selected.splice(slotIdx, 1)[0];
+            if (removed) {
+                const btn = document.getElementById(`pool-btn-${removed.btnIdx}`);
+                if (btn) btn.disabled = false;
+            }
+            document.getElementById('builderFeedback').classList.add('hidden');
+            renderBuilderSlots();
+        }
+
+        function verifyBuilderAnswer() {
+            const q = AppState.builder.questions[AppState.builder.index];
+            const chosenSorted = AppState.builder.selected.map(s => s.part).sort().join('');
+            const targetSorted = [...q.parts].sort().join('');
+            const feedbackEl = document.getElementById('builderFeedback');
+            feedbackEl.classList.remove('hidden');
+
+            if (chosenSorted === targetSorted) {
+                const resultSlot = document.getElementById('builderResultSlot');
+                resultSlot.textContent = q.char;
+                resultSlot.className = 'w-20 h-20 rounded-2xl border-3 border-earthDark bg-greenSoft flex items-center justify-center font-kai text-5xl font-black text-inkDark shadow-md animate-pop';
+
+                awardStars(2);
+                speakMandarin(`太棒了！拼出了${q.char}，${q.words[0]}`);
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+                }
+
+                const isFinished = AppState.builder.index >= AppState.builder.questions.length - 1;
+                feedbackEl.innerHTML = `
+                    <div class="bg-greenSoft border-2 border-forestGreen text-inkDark p-4 rounded-2xl inline-flex flex-col sm:flex-row items-center gap-4 animate-pop">
+                        <span class="font-black text-lg">拼對了！成功組合成「${q.char}」（獲得 2 顆星）</span>
+                        <button type="button" id="btnBuilderNext" class="wood-btn bg-forestGreen text-white font-black px-5 py-2">
+                            ${isFinished ? '再玩一輪' : '下一題 →'}
+                        </button>
+                    </div>
+                `;
+                document.getElementById('btnBuilderNext').addEventListener('click', () => {
+                    if (isFinished) {
+                        initBuilder();
+                    } else {
+                        AppState.builder.index++;
+                        renderBuilderQuestion();
+                    }
+                });
+            } else {
+                feedbackEl.innerHTML = `
+                    <div class="bg-orangeSoft border-2 border-warmOrange text-warmOrange p-3.5 rounded-2xl inline-block font-black animate-pop">
+                        部件好像不太對喔！點選上方綠色積木取回，或按「清除重拼」再試一次！
+                    </div>
+                `;
+            }
+        }
+
+        // ==================== 模式三：小偵探口訣挑戰（8 題精選） ====================
+        function buildQuizQuestions() {
+            // 4 題精選偵探陷阱題 + 4 題口訣插畫猜字題 = 8 題
+            const detectiveTraps = [
+                {
+                    tag: "生字小偵探・這不是艹",
+                    charImg: "敬",
+                    question: "課本小偵探提醒：「敬」字的左上方看起來像草字頭，其實它的部首是什麼？",
+                    options: ["攴部（反文旁，13畫）", "艸部（草字頭，13畫）", "欠部（欠字旁，13畫）", "支部（12畫）"],
+                    answer: "攴部（反文旁，13畫）",
+                    explanation: "「敬」左上方不是艸部，是「苟」；整個字的部首是右邊的「攴（ㄆㄨ，寫成攵）」部，總共 13 畫！"
+                },
+                {
+                    tag: "生字小偵探・火眼金睛",
+                    charImg: "酒",
+                    question: "「酒」字的部首是什麼？右邊寫法最容易漏掉哪一筆？",
+                    options: ["酉部，裡面有一橫", "水部，右邊是東西的西", "酉部，右邊是東西的西", "水部，裡面有一橫"],
+                    answer: "酉部，裡面有一橫",
+                    explanation: "「酒」是「酉」部（10畫），酒罈裡裝著美酒，所以「酉」裡面一定要寫一橫！"
+                },
+                {
+                    tag: "生字小偵探・本課筆畫王",
+                    charImg: "響",
+                    question: "課本第 122 頁的 15 個生字中，哪一個字總共有 21 畫，是本課「筆畫王」？",
+                    options: ["響（音部，21畫）", "藏（艸部，18畫）", "精（米部，14畫）", "福（示部，13畫）"],
+                    answer: "響（音部，21畫）",
+                    explanation: "「響」由「鄉」和「音」組成，總共有 21 畫，部首是底下的「音」部！"
+                },
+                {
+                    tag: "生字小偵探・易錯部首",
+                    charImg: "福",
+                    question: "「福」字的左邊部首是哪一個？寫的時候有幾點？",
+                    options: ["示部（示字旁礻，只有一點）", "衣部（衣字旁衤，有兩點）", "田部（9畫）", "口部（10畫）"],
+                    answer: "示部（示字旁礻，只有一點）",
+                    explanation: "「福」是「示」部（寫成示字旁礻，只有一點），代表祈求神明保佑平安幸福！"
+                }
+            ];
+
+            const chantPool = shuffle(WORDS_DATA).slice(0, 4).map(item => {
+                const distractors = shuffle(WORDS_DATA.filter(w => w.char !== item.char)).slice(0, 3).map(w => w.char);
+                return {
+                    tag: "繪本口訣猜字題",
+                    charImg: item.char,
+                    question: `觀察繪本插畫並念念看口訣，這是哪一個生字？\n「${item.chant}」`,
+                    options: shuffle([item.char, ...distractors]),
+                    answer: item.char,
+                    explanation: `答案是「${item.char}」（${item.radical}部，總筆畫 ${item.totalStrokes} 畫），常用語詞：${item.words.join('、')}。`
+                };
+            });
+
+            return shuffle([...detectiveTraps, ...chantPool]);
+        }
+
+        function initQuiz() {
+            AppState.quiz.questions = buildQuizQuestions();
+            AppState.quiz.index = 0;
+            AppState.quiz.score = 0;
+            AppState.quiz.combo = 0;
+            AppState.quiz.answered = false;
+
+            document.getElementById('quizPlayArea').classList.remove('hidden');
+            document.getElementById('quizResultArea').classList.add('hidden');
+            updateQuizCombo();
+            renderQuizQuestion();
+        }
+
+        function updateQuizCombo() {
+            const badge = document.getElementById('quizComboBadge');
+            if (AppState.quiz.combo >= 2) {
+                badge.classList.remove('hidden');
+                document.getElementById('quizComboCount').textContent = AppState.quiz.combo;
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderQuizQuestion() {
+            AppState.quiz.answered = false;
+            const q = AppState.quiz.questions[AppState.quiz.index];
+
+            document.getElementById('quizStep').textContent = AppState.quiz.index + 1;
+            document.getElementById('quizTag').textContent = q.tag;
+            document.getElementById('quizQuestion').innerText = q.question;
+            document.getElementById('quizSvgBox').innerHTML = CHAR_SVGS[q.charImg];
+
+            const fbBox = document.getElementById('quizFeedbackBox');
+            fbBox.classList.add('hidden');
+
+            const optionsEl = document.getElementById('quizOptions');
+            optionsEl.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `quiz-choice-${idx}`;
+                btn.className = 'wood-btn bg-creamBg hover:bg-yellowSoft p-4 rounded-2xl text-left flex items-center gap-3.5';
+                btn.innerHTML = `
+                    <span class="w-9 h-9 rounded-xl bg-inkDark text-white font-black flex items-center justify-center shrink-0 text-base">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-lg sm:text-xl font-black text-inkDark">${optText}</span>
+                `;
+                btn.addEventListener('click', () => handleQuizAnswer(idx));
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            if (AppState.quiz.answered) return;
+            AppState.quiz.answered = true;
+
+            const q = AppState.quiz.questions[AppState.quiz.index];
+            const isCorrect = q.options[selectedIdx] === q.answer;
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.getElementById(`quiz-choice-${idx}`);
+                btn.disabled = true;
+                if (opt === q.answer) {
+                    btn.className = 'bg-greenSoft border-3 border-forestGreen p-4 rounded-2xl text-left flex items-center gap-3.5 shadow-sm';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'bg-orangeSoft border-3 border-warmOrange p-4 rounded-2xl text-left flex items-center gap-3.5';
+                }
+            });
+
+            const fbBox = document.getElementById('quizFeedbackBox');
+            const fbTitle = document.getElementById('quizFeedbackTitle');
+            const fbDesc = document.getElementById('quizFeedbackDesc');
+            fbBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                AppState.quiz.score++;
+                AppState.quiz.combo++;
+                const bonus = AppState.quiz.combo >= 3 ? 2 : 1;
+                awardStars(bonus);
+                fbBox.className = 'mt-6 p-5 rounded-2xl border-2 border-forestGreen bg-greenSoft text-inkDark animate-pop';
+                fbTitle.textContent = AppState.quiz.combo >= 2
+                    ? `答對了！達成 ${AppState.quiz.combo} 連勝！（獲得 ${bonus} 顆星）`
+                    : '答對了！真厲害！（獲得 1 顆星）';
+                speakMandarin('答對了！');
+                if (AppState.quiz.combo >= 2 && typeof confetti === 'function') {
+                    confetti({ particleCount: 45, spread: 65, origin: { y: 0.65 } });
+                }
+            } else {
+                AppState.quiz.combo = 0;
+                fbBox.className = 'mt-6 p-5 rounded-2xl border-2 border-warmOrange bg-orangeSoft text-warmOrange animate-pop';
+                fbTitle.textContent = '差一點點！來看看小偵探詳解：';
+                speakMandarin('再加油喔！');
+            }
+
+            updateQuizCombo();
+            fbDesc.textContent = q.explanation;
+        }
+
+        // ==================== 初始化所有事件監聽器 ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // 導覽分頁按鈕
+            document.getElementById('tab-learn').addEventListener('click', () => switchTab('learn'));
+            document.getElementById('tab-builder').addEventListener('click', () => switchTab('builder'));
+            document.getElementById('tab-quiz').addEventListener('click', () => switchTab('quiz'));
+
+            // 學習舞台按鈕
+            document.getElementById('btnPrevChar').addEventListener('click', () => {
+                selectCharacter((AppState.currentIndex - 1 + WORDS_DATA.length) % WORDS_DATA.length);
+            });
+            document.getElementById('btnNextChar').addEventListener('click', () => {
+                selectCharacter((AppState.currentIndex + 1) % WORDS_DATA.length);
+            });
+            document.getElementById('btnSpeakWord').addEventListener('click', () => {
+                const d = WORDS_DATA[AppState.currentIndex];
+                speakMandarin(`${d.char}，${d.radical}部，${d.words.join('、')}`);
+            });
+            document.getElementById('btnSpeakChant').addEventListener('click', () => {
+                const d = WORDS_DATA[AppState.currentIndex];
+                speakMandarin(d.chant.replace(/[「」]/g, ''));
+            });
+
+            // 小偵探秘笈彈窗按鈕
+            const modal = document.getElementById('detectiveModal');
+            document.getElementById('btnOpenDetective').addEventListener('click', () => modal.classList.remove('hidden'));
+            document.getElementById('btnCloseDetective').addEventListener('click', () => modal.classList.add('hidden'));
+            document.getElementById('btnConfirmDetective').addEventListener('click', () => modal.classList.add('hidden'));
+
+            // 拆字拼拼樂按鈕
+            document.getElementById('btnBuilderReset').addEventListener('click', () => renderBuilderQuestion());
+
+            // 小偵探口訣挑戰按鈕
+            document.getElementById('btnNextQuiz').addEventListener('click', () => {
+                AppState.quiz.index++;
+                if (AppState.quiz.index < AppState.quiz.questions.length) {
+                    renderQuizQuestion();
+                } else {
+                    document.getElementById('quizPlayArea').classList.add('hidden');
+                    document.getElementById('quizResultArea').classList.remove('hidden');
+                    document.getElementById('quizFinalScore').textContent = AppState.quiz.score;
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 90, spread: 85, origin: { y: 0.55 } });
+                    }
+                    speakMandarin(`挑戰完成！你答對了${AppState.quiz.score}題，太棒了！`);
+                }
+            });
+            document.getElementById('btnRestartQuiz').addEventListener('click', () => initQuiz());
+
+            // 初始渲染三個模式
+            selectCharacter(0);
+            initBuilder();
+            initQuiz();
+        });
+    </script>
+</body>
+</html>

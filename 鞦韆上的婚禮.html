@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鞦韆上的婚禮</title>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@600;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFBEF;--card:#fff;--ink:#3B3355;--soft:#6F6789;--grid:#EFE6CF;--red:#FF7A7A;--sun:#FFD23F;--sun-l:#FFF4C2;--leaf-l:#D8F5E6;--sky-l:#DDEEFF;--grape-l:#EEE6FF;--org-l:#FFE9D4;--red-l:#FFE3E3;
+--fd:"Chiron GoRound TC","PingFang TC","Microsoft JhengHei",sans-serif;--fb:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+--w1:28px 10px 24px 12px/12px 26px 10px 24px;--w2:12px 26px 10px 28px/26px 10px 24px 12px;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#241F36;--card:#352E4F;--ink:#F4EEFF;--soft:#C9BFE6;--grid:#2F2945;--sun-l:#5A4F1E;--leaf-l:#1F4A39;--sky-l:#24476B;--grape-l:#46397A;--org-l:#6A4524;--red-l:#6B3140;color-scheme:dark}}
+*{box-sizing:border-box}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.8 var(--fb);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{font-family:var(--fd);line-height:1.35;margin:0;font-weight:800}
+p{margin:0 0 .6em}
+:focus-visible{outline:3px dashed #54A8F5;outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:3px dashed var(--grid)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:21}
+nav .wrap{display:flex;gap:6px;align-items:center;height:56px;overflow-x:auto;scrollbar-width:none}
+nav b{font-family:var(--fd);white-space:nowrap;margin-right:6px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px;padding:2px 12px;border-radius:99px;border:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--ink);background:var(--sun-l)}
+section{padding:36px 0}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num{flex:none;width:46px;height:46px;border:3px solid var(--ink);border-radius:var(--w2);display:grid;place-items:center;font:800 24px var(--fd);background:var(--sun)}
+h2{font-size:clamp(24px,5vw,34px)}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:var(--w1);padding:18px 20px;box-shadow:0 5px 0 var(--ink)}
+.hero{padding:34px 0 10px}
+.hero .card{display:grid;gap:18px;grid-template-columns:1fr;background:var(--sun-l)}
+@media(min-width:760px){.hero .card{grid-template-columns:1.1fr 1fr;align-items:center}}
+h1{font-size:clamp(34px,8vw,58px);color:var(--red);-webkit-text-stroke:0;text-shadow:3px 3px 0 var(--ink)}
+.tg{display:inline-block;font-size:15px;font-weight:700;border:2px solid var(--ink);border-radius:99px;padding:0 10px;margin:2px 4px 2px 0;background:var(--card)}
+.zoom{display:block;width:100%;padding:0;border:3px solid var(--ink);border-radius:var(--w2);background:var(--sky-l);cursor:zoom-in;overflow:hidden;font:inherit;color:inherit}
+.zoom svg{display:block;width:100%;height:auto}
+.cap{font-size:15px;color:var(--soft);text-align:center;margin-top:6px}
+.btn{font:700 17px var(--fb);color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:99px;padding:5px 16px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.letters{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}
+.lt{width:84px;height:84px;font:800 44px var(--fd);color:var(--ink);border:3px solid var(--ink);border-radius:var(--w1);cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .15s}
+.lt:hover{transform:translateY(-4px) rotate(-3deg)}
+.lt[aria-expanded=true]{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.panel{margin-top:12px;display:grid;gap:14px;grid-template-columns:1fr;align-items:center}
+@media(min-width:640px){.panel{grid-template-columns:150px 1fr}}
+.panel svg{width:150px;height:110px;margin:auto}
+.fresh{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.fresh .card{padding:12px 16px}
+.fresh big{display:block;font:800 38px var(--fd)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font:700 17px var(--fb);color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:var(--w2);padding:8px 14px;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--sun-l)}
+.opt.ok{background:var(--leaf-l)}.opt.no{background:var(--red-l)}
+#fb{min-height:3.4em;font-weight:700}
+dialog{border:3px solid var(--ink);border-radius:var(--w1);padding:14px;max-width:min(94vw,820px);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(59,51,85,.6)}
+dialog svg{width:100%;height:auto;display:block;border-radius:12px}
+.sw{transform-origin:200px 20px;animation:sw 3.2s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+footer{text-align:center;color:var(--soft);padding:20px 0 40px;font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>🪢 鞦韆上的婚禮</b><a href="#s1">故事</a><a href="#s2">四件事</a><a href="#s3">生字詞</a><a href="#s4">小測驗</a><a href="#s5">想一想</a></div></nav>
+
+<header class="hero"><div class="wrap"><div class="card">
+<div><span class="tg">國語課</span><span class="tg">魯凱族</span><span class="tg">陳靜婷</span>
+<h1>鞦韆上的婚禮</h1>
+<p>新娘盪得高高的，大家一起歡呼！今天我們一起走進魯凱族的婚禮，看看他們有哪些有趣的習俗。</p>
+<a class="btn" href="#s1" style="text-decoration:none;display:inline-block">出發囉 ▶</a></div>
+<div><button class="zoom" data-zoom="swing" aria-label="放大鞦韆插圖">
+<svg id="swing" viewBox="0 0 400 260" role="img" aria-label="新娘在鞦韆上高高盪起的插圖">
+<rect width="400" height="260" fill="#DDEEFF"/><rect y="200" width="400" height="60" fill="#B8E28A"/>
+<circle cx="340" cy="45" r="26" fill="#FFD23F" stroke="#3B3355" stroke-width="3"/>
+<path d="M60 215 L110 10 M340 215 L290 10 M95 20 H305" stroke="#3B3355" stroke-width="9" stroke-linecap="round" fill="none"/>
+<g class="sw"><path d="M185 20 L170 170 M215 20 L230 170" stroke="#A0522D" stroke-width="4" fill="none"/>
+<rect x="160" y="168" width="80" height="10" rx="4" fill="#C98A4B" stroke="#3B3355" stroke-width="3"/>
+<circle cx="200" cy="128" r="22" fill="#FFE9C7" stroke="#3B3355" stroke-width="3"/>
+<path d="M176 120 Q200 84 224 120Z" fill="#FF7A7A" stroke="#3B3355" stroke-width="3"/><path d="M200 84 L195 66 M205 86 L214 70" stroke="#FFD23F" stroke-width="5" stroke-linecap="round"/>
+<path d="M182 150 H218 L228 168 H172Z" fill="#FF9F43" stroke="#3B3355" stroke-width="3"/>
+<circle cx="192" cy="128" r="2.5" fill="#3B3355"/><circle cx="208" cy="128" r="2.5" fill="#3B3355"/><path d="M193 136 Q200 143 207 136" stroke="#3B3355" stroke-width="2.5" fill="none"/></g>
+</svg></button><div class="cap">點圖片可以放大</div></div>
+</div></div></header>
+
+<section id="s1"><div class="wrap">
+<div class="sh"><span class="num">1</span><h2>這是怎麼樣的婚禮？</h2></div>
+<div class="card" style="background:var(--grape-l)">
+<p>在魯凱族的部落裡，一場婚禮不只是新郎和新娘的事，而是全部落的大喜事。</p>
+<p>新娘穿著漂亮的族服，戴著花朵頭飾，站上高高的鞦韆。新郎一下一下拉動搖晃，新娘越盪越高，大家的歡呼聲也越來越響亮。</p>
+<p>鞦韆盪得高，代表新娘勇敢，也代表大家送上滿滿的祝福。</p></div>
+</div></section>
+
+<section id="s2"><div class="wrap">
+<div class="sh"><span class="num" style="background:var(--leaf-l)">2</span><h2>婚禮的四件事</h2></div>
+<p>點一點下面的字，打開它的秘密！</p>
+<div class="letters" id="letters"></div>
+<div class="card panel" id="panel" aria-live="polite" hidden></div>
+</div></section>
+
+<section id="s3"><div class="wrap">
+<div class="sh"><span class="num" style="background:var(--sky-l)">3</span><h2>生字詞小卡</h2></div>
+<div class="fresh">
+<div class="card" style="background:var(--sun-l)"><big>盪</big>盪鞦韆：身體前後擺動，越盪越高。</div>
+<div class="card" style="background:var(--leaf-l)"><big>藏</big>藏新娘：把人悄悄躲起來，不讓別人找到。</div>
+<div class="card" style="background:var(--red-l)"><big>敬</big>敬酒：帶著尊敬和感謝，向親友舉杯。</div>
+<div class="card" style="background:var(--grape-l)"><big>俗</big>習俗：大家代代相傳的生活做法。</div>
+<div class="card" style="background:var(--org-l)"><big>福</big>祝福：希望對方平安快樂的心意。</div>
+<div class="card" style="background:var(--sky-l)"><big>助</big>互助：大家互相幫忙，一起把事情做好。</div>
+</div></div></section>
+
+<section id="s4"><div class="wrap">
+<div class="sh"><span class="num" style="background:var(--org-l)">4</span><h2>小測驗</h2></div>
+<div class="card"><p id="qn" style="color:var(--soft);font-size:15px"></p><h3 id="qt" style="font-size:22px"></h3><div id="qo"></div><p id="fb" aria-live="polite"></p><button class="btn" id="nx" hidden>下一題 ▶</button></div>
+</div></section>
+
+<section id="s5"><div class="wrap">
+<div class="sh"><span class="num" style="background:var(--red-l)">5</span><h2>想一想，說一說</h2></div>
+<div class="card" style="background:var(--leaf-l)">
+<p>🌟 婚禮上的習俗，各自代表什麼心意？</p>
+<p>🌟 你家裡或你的族群，有沒有特別的慶祝方式？</p>
+<p>🌟 如果你是來做客的朋友，會用什麼方式送上祝福？</p>
+<p>和同學分享你的想法，再一起說說：為什麼要珍惜、保存自己的傳統呢？</p></div>
+</div></section>
+<footer>學習分享 ・ 鞦韆上的婚禮</footer>
+
+<dialog id="dlg" aria-label="放大圖片"><div id="dbox"></div><p style="text-align:center;margin:10px 0 0"><button class="btn" id="dx">關閉 ✕</button></p></dialog>
+
+<script>
+(function(){
+var K=[
+{c:"盪",bg:"#FFF4C2",t:"盪鞦韆",d:"新娘站上鞦韆，新郎拉動搖晃。盪得越高，代表新娘越勇敢，也讓全部落的人一起歡呼祝福。",s:'<g class="sw" style="transform-origin:75px 8px"><path d="M65 8 L58 70 M85 8 L92 70" stroke="#3B3355" stroke-width="3"/><rect x="50" y="68" width="50" height="8" rx="3" fill="#C98A4B" stroke="#3B3355" stroke-width="2.5"/><circle cx="75" cy="48" r="14" fill="#FFE9C7" stroke="#3B3355" stroke-width="2.5"/></g>'},
+{c:"敬",bg:"#FFE3E3",t:"連杯酒與敬酒",d:"新人先一起喝連杯酒，接著向親友敬酒，謝謝大家來參加，也請大家一起分享喜悅。",s:'<path d="M35 30 H70 L62 80 H43Z M80 30 H115 L107 80 H88Z" fill="#fff" stroke="#3B3355" stroke-width="3"/><path d="M38 42 H67 M83 42 H112" stroke="#FF7A7A" stroke-width="6"/><path d="M68 25 Q75 8 82 25" fill="none" stroke="#3B3355" stroke-width="3"/>'},
+{c:"舞",bg:"#D8F5E6",t:"手拉手跳舞唱歌",d:"大家拉著手，圍成一圈唱歌跳舞。大人、小孩和來做客的朋友，都一起加入快樂的行列。",s:'<g stroke="#3B3355" stroke-width="2.5"><circle cx="35" cy="35" r="11" fill="#FFE9C7"/><circle cx="75" cy="30" r="11" fill="#FFE9C7"/><circle cx="115" cy="35" r="11" fill="#FFE9C7"/><path d="M35 46 V80 M75 41 V80 M115 46 V80 M35 58 H115" fill="none"/></g>'},
+{c:"藏",bg:"#EEE6FF",t:"藏新娘",d:"熱鬧的歌舞中，新娘忽然不見了！原來是被藏在部落裡。新郎要把她找回來，這是魯凱族的趣味習俗，也表現出珍惜新娘、互相幫助的精神。",s:'<path d="M20 90 L55 30 L90 90Z M70 90 L105 25 L140 90Z" fill="#B8E28A" stroke="#3B3355" stroke-width="3"/><text x="62" y="85" font-size="26">❓</text>'}];
+var L=document.getElementById('letters'),P=document.getElementById('panel');
+K.forEach(function(k,i){var b=document.createElement('button');b.className='lt';b.style.background=k.bg;b.textContent=k.c;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','panel');b.setAttribute('aria-label','第'+(i+1)+'件事：'+k.t);
+b.onclick=function(){var on=b.getAttribute('aria-expanded')==='true';
+L.querySelectorAll('.lt').forEach(function(x){x.setAttribute('aria-expanded','false')});
+if(on){P.hidden=true;return}
+b.setAttribute('aria-expanded','true');P.style.background=k.bg;P.hidden=false;
+P.innerHTML='<svg viewBox="0 0 150 110" aria-hidden="true">'+k.s+'</svg><div><h3>'+(i+1)+'．'+k.t+'</h3><p>'+k.d+'</p></div>'};
+L.appendChild(b)});
+
+var Q=[
+{q:"魯凱族婚禮中，新娘盪得越高，代表什麼？",o:["新娘很勇敢","鞦韆很便宜","天氣很好"],a:0,w:"盪得高，代表新娘勇敢，大家也送上祝福。"},
+{q:"「藏新娘」的習俗，表現出什麼精神？",o:["比賽誰跑得快","珍惜新娘、互相幫助","不想讓新娘參加"],a:1,w:"大家一起把新娘藏起來、再找回來，表達珍惜與互助。"},
+{q:"新人喝連杯酒後，接著要做什麼？",o:["回家睡覺","向親友敬酒","搬走鞦韆"],a:1,w:"敬酒是為了感謝親友來參加婚禮。"},
+{q:"「習俗」的意思最接近哪一個？",o:["代代相傳的生活做法","一種新玩具","一首流行歌"],a:0,w:"習俗就是大家長久以來一直保留的做法。"}];
+var i=0,s=0,qt=document.getElementById('qt'),qo=document.getElementById('qo'),fb=document.getElementById('fb'),nx=document.getElementById('nx'),qn=document.getElementById('qn');
+function show(){var q=Q[i];qn.textContent='第 '+(i+1)+' / '+Q.length+' 題';qt.textContent=q.q;qo.innerHTML='';fb.textContent='';nx.hidden=true;
+q.o.forEach(function(t,j){var b=document.createElement('button');b.className='opt';b.textContent=t;
+b.onclick=function(){qo.querySelectorAll('.opt').forEach(function(x){x.disabled=true});
+if(j===q.a){b.classList.add('ok');s++;fb.textContent='答對了！'+q.w}else{b.classList.add('no');qo.children[q.a].classList.add('ok');fb.textContent='再想想：'+q.w}
+nx.hidden=false;nx.textContent=i<Q.length-1?'下一題 ▶':'看結果 ★';nx.focus()};qo.appendChild(b)})}
+nx.onclick=function(){if(i<Q.length-1){i++;show()}else{qn.textContent='完成！';qt.textContent='你答對了 '+s+' / '+Q.length+' 題 '+(s===Q.length?'🎉':'👍');qo.innerHTML='';fb.textContent='';nx.textContent='再玩一次';nx.onclick=function(){i=0;s=0;nx.onclick=null;location.reload()}}};
+show();
+
+var D=document.getElementById('dlg'),B=document.getElementById('dbox');
+document.querySelectorAll('[data-zoom]').forEach(function(z){z.addEventListener('click',function(){var v=document.getElementById(z.dataset.zoom);B.innerHTML=v.outerHTML.replace(' id="swing"','');D.showModal()})});
+document.getElementById('dx').onclick=function(){D.close()};
+D.addEventListener('click',function(e){if(e.target===D)D.close()});
+})();
+</script>
+</body>
+</html>
